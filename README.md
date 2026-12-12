@@ -12,7 +12,7 @@
 
 从本仓库的 **Code → Download ZIP** 下载并解压，或运行 `git clone https://github.com/yuezehan49-dot/ember-dorm.git`。
 
-用现代浏览器打开 **余烬宿舍.html**，或在 macOS 双击 **开始游戏.command**。独立 HTML 包含全部代码和原创 Canvas 画面，无需依赖、联网或启动服务。
+用现代浏览器打开 **余烬宿舍.html**，或在 macOS 终端进入项目目录后运行 `zsh 开始游戏.command`。独立 HTML 包含全部代码和原创 Canvas 画面，无需依赖、联网或启动服务。
 
 如果旧游戏还开着，请刷新原来的文件，再选择「继续上次的生存」。旧存档保留原本的人物、资源、关系和姿态，默认补上工科生身份；想体验其他身份可创建新角色，创建会覆盖当前存档。
 
