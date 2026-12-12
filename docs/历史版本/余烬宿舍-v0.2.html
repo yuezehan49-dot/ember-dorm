@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a1d">
+  <meta name="description" content="原创像素风末日宿舍生存试玩。在宿舍里自由生活、等待与探索。">
+  <title>余烬宿舍 · 雨还在下</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121f22'/%3E%3Cpath d='M8 27V5h16v22h-4V9h-8v18z' fill='%23c0d38e'/%3E%3Cpath d='M15 20h3v3h-3z' fill='%23c0d38e'/%3E%3C/svg%3E">
+  <style>
+@charset "UTF-8";
+:root{color-scheme:dark;--bg:#10191c;--panel:#172226;--border:#2d3c3c;--ink:#e0e5d3;--muted:#9ba99e;--green:#bdce8c;--amber:#d5ad73;--red:#dd8d7a;--faint:#6f837e;--font:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);background-image:radial-gradient(ellipse at 50% 0,#23303055,transparent 65%)}button,input{font:inherit}button{cursor:pointer;transition:background .14s,border-color .14s,color .14s;touch-action:manipulation}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--green);outline-offset:4px}button{border:1px solid var(--border);border-radius:2px;color:var(--ink);background:#1d2a2c}button:hover:not(:disabled){background:#293a37;border-color:#697d66}a{color:var(--green)}h1,h2,h3,p{margin:0}h2{font-size:16px}small,.eyebrow{font-size:12px;letter-spacing:1.4px}strong{font-weight:600}button.quiet{background:transparent;border-color:transparent;color:var(--muted);padding:7px 10px;font-size:14px}button.quiet:hover{color:var(--ink);background:#ffffff08;border-color:#405047}.quiet.small{font-size:14px;padding:4px 7px}.topbar{height:82px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:20px;background:#121d20}.brand{display:flex;gap:14px;align-items:center}.brand strong{font-size:23px;letter-spacing:4px;line-height:1.3}.brand small{display:block;color:#80958a;font:9px/1.8 monospace;letter-spacing:2px}.brand-mark{width:28px;height:34px;border:5px solid var(--green);border-bottom:0;position:relative;box-shadow:5px 5px 0 #2c433d}.brand-mark:after{content:"";width:4px;height:4px;background:var(--green);position:absolute;right:3px;bottom:11px}.chapter{font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center}.tiny-square{width:6px;height:6px;background:var(--green);display:inline-block}.topbar nav{display:flex;gap:9px}.game-layout{display:grid;grid-template-columns:210px minmax(400px,1fr) 255px;gap:26px;max-width:1700px;margin:auto;padding:27px 30px 18px}.left-panel,.right-panel{min-width:0}.profile{display:flex;gap:12px;align-items:center;padding-bottom:19px;border-bottom:1px solid var(--border)}#portrait{width:62px;height:72px;object-fit:cover;image-rendering:pixelated;background:#243336;border:1px solid #3e5149}.profile h2{font-size:20px;letter-spacing:1px}.profile p{font-size:13px;color:var(--muted);margin:2px 0 6px}.trait-tag{font-size:12px;background:#2b3d34;padding:2px 6px;color:#bed09e;display:inline-block;margin-right:5px}.section{padding:21px 0;border-bottom:1px solid var(--border)}.section h2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px;font-size:15px}.section h2 small{font-size:9px;color:var(--faint);font-family:monospace;letter-spacing:1px}.stat{margin:13px 0}.stat-top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px;color:var(--muted)}.stat-top strong{font:14px monospace;color:var(--ink)}.bar{height:5px;background:#2b3637;overflow:hidden}.bar>i{display:block;height:100%;background:var(--green);transition:width .4s}.stat.energy .bar>i{background:#82aaa1}.stat.low .bar>i{background:var(--red)}.supply-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.supply-item{border:1px solid var(--border);padding:10px 11px;background:#182428}.supply-item .icon{color:#9eae91;display:block;margin-bottom:7px}.supply-item strong{font:22px monospace}.supply-item span{font-size:13px;color:var(--muted);margin-left:7px}.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;display:inline-block;vertical-align:middle}.footnote{font-size:13px;color:var(--faint);margin-top:10px}.equipment{margin-top:15px;display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px dashed #34433e}.equipment>span{font-size:30px;line-height:1;color:#a8b69c}.equipment div{flex:1}.equipment strong{font-size:14px}.equipment p{color:var(--muted);font-size:12px;margin:3px 0}.equipment .bar{height:3px}.objectives ol{padding:0;list-style:none;margin:0}.objectives li{font-size:14px;color:var(--muted);display:flex;align-items:start;gap:9px;margin:12px 0}.check{flex:0 0 14px;height:14px;border:1px solid #56695e;margin-top:4px;font:12px/12px monospace;text-align:center;color:var(--bg)}.done .check{background:var(--green);border-color:var(--green)}.objectives li.done{color:#b8c6aa}.scene-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-size:13px;color:var(--muted)}.scene-head>div{display:flex;align-items:baseline;gap:14px}.day{font:22px/1.4 monospace;color:var(--ink);letter-spacing:1px}#clock{font:15px monospace;color:var(--green)}.scene-wrap{position:relative;border:1px solid #3c504a;background:#142328;overflow:hidden;box-shadow:0 14px 35px #0002}.scene-wrap:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent,transparent 3px,#0000000b 3px,#0000000b 4px)}#scene{width:100%;height:auto;display:block;image-rendering:pixelated;outline-offset:-3px}.location-tag{position:absolute;top:15px;left:16px;font-size:13px;display:flex;align-items:center;gap:7px;padding:4px 8px;background:#142226cc;border:1px solid #40574e}.live-light{display:inline-block;width:5px;height:5px;background:var(--green);box-shadow:0 0 7px #b8d48a55}.scene-status{position:absolute;top:20px;right:18px;color:var(--muted);font-size:12px}.scene-status.danger{color:var(--red)}.scene-caption{position:absolute;bottom:6px;left:16px;right:10px;display:flex;justify-content:space-between;align-items:center;color:#8aa099;font-size:12px}.scene-caption button{font-size:12px;padding:3px 6px}.hotspots{position:absolute;inset:0;pointer-events:none}.hotspot{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);background:#152427e8;color:#c0cdb3;font-size:12px;padding:3px 8px;border:1px solid #516752;white-space:nowrap;box-shadow:3px 3px 0 #12202366}.hotspot:before{content:"";width:4px;height:4px;display:inline-block;vertical-align:middle;background:var(--green);margin-right:5px}.hotspot.active{background:#bed08b;color:#152425;border-color:#c7d99c}.hotspot.active:before{background:#253b30}.hotspot.danger{color:#db9a7f;border-color:#8c6350}.hotspots.off{display:none}.scene-controls{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--faint);padding:9px 0 17px}kbd{font-family:monospace;border:1px solid #42504c;padding:1px 4px;font-size:11px;color:#a0b0a0;margin-right:4px}.event-panel{border:1px solid var(--border);background:#192528;padding:19px 20px}.event-heading{display:flex;justify-content:space-between;align-items:center;gap:15px}.eyebrow{font-size:11px;color:var(--green);letter-spacing:2px}.event-heading h1{font-size:21px;letter-spacing:1px;margin-top:3px}.narrative{font-size:15px;line-height:1.8;color:#b7c2b3;margin:12px 0 15px}.context-note{font-size:13px;color:var(--amber);margin-bottom:10px}.context-note:empty{display:none}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.action{position:relative;display:block;text-align:left;padding:11px 12px;background:#202e2e;min-height:82px}.action-title{font-size:14px;display:block;color:var(--ink)}.action-meta{font-size:12px;line-height:1.55;color:#8fa096;display:block;margin-top:4px}.action.danger .action-title{color:#dba38a}.action.danger{border-color:#60473e}.action .tag{display:inline-block;color:#ccdaa8;font-size:11px;padding:0 4px;background:#46573c;margin-bottom:4px}.action .disabled-text{display:block;color:#cfb184;font-size:12px}.action.shortcut:before{content:attr(data-key);float:right;color:#6e8377;font:12px monospace}.base-panel{padding-top:3px}.door-visual{position:relative;width:56px;height:64px;border:6px solid #607367;border-bottom:0;background:#34453f;margin:16px auto 20px;box-shadow:7px 6px 0 #0a1417}.door-visual i{position:absolute;width:5px;height:5px;background:#c8cb9c;right:6px;top:30px}.door-visual span{position:absolute;left:-9px;width:63px;height:6px;background:#a18b61;transform:rotate(-14deg);top:22px;display:none}.door-visual span+span{top:42px;transform:rotate(11deg);background:#87794f}.door-visual.fortified span{display:block}.door-visual.damaged{border-color:#936953}.base-line{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin:9px 0}.base-line strong{color:var(--ink);font-weight:400}.base-line .green{color:var(--green)}.route-panel h2{margin-bottom:10px}.route-panel p{font-size:14px;color:var(--muted);line-height:1.8}.route-panel button{margin-top:12px;width:100%;font-size:14px;padding:8px}.journal{border:0}.journal #journal{max-height:380px;overflow:auto;padding-right:7px;scrollbar-width:thin;scrollbar-color:#43574a transparent}.entry{border-left:1px solid #3b4b42;padding:0 0 16px 13px;position:relative}.entry:before{content:"";width:5px;height:5px;background:#52695a;position:absolute;left:-3px;top:5px}.entry:first-child:before{background:var(--green)}.entry time{font:11px monospace;letter-spacing:.5px;color:#819686}.entry p{font-size:13px;line-height:1.7;color:#a1b09f;margin-top:3px}.entry.danger p{color:#d69b84}.entry.choice p{color:#c8c99b}footer{max-width:1640px;margin:0 auto;padding:15px 30px 20px;border-top:1px solid var(--border);display:flex;gap:20px;align-items:center;justify-content:space-between;color:#71867c;font-size:12px}footer button.quiet{font-size:12px}dialog{border:1px solid #4b5d51;background:#172326;color:var(--ink);padding:0;max-height:94vh;box-shadow:0 30px 100px #0009;border-radius:3px}dialog::backdrop{background:#071317e8;backdrop-filter:blur(4px)}#creation{width:min(1090px,94vw)}.creation-grid{display:grid;grid-template-columns:42% 58%}.creation-art{position:relative;min-height:700px;background:#203134;overflow:hidden;padding:34px 32px;display:flex;flex-direction:column;background-image:linear-gradient(140deg,#2f4640,#16282d 60%)}.edition{font-size:11px;color:#a7b89b;letter-spacing:2px;display:flex;align-items:center;gap:10px}.creation-art h1{position:relative;z-index:1;font-size:78px;letter-spacing:12px;line-height:1.1;font-weight:650;color:#d8dfbf;margin:52px 0 20px;text-shadow:4px 5px #0c1d22}.creation-art h1 span{display:block}.tagline{position:relative;z-index:1;font-size:16px;line-height:1.9;letter-spacing:3px;color:#a6b69f}.splash-scene{position:absolute;width:640px;left:50%;transform:translateX(-50%);bottom:68px;opacity:.85;mask-image:linear-gradient(transparent,#000 25%,#000 90%,transparent)}#splash{image-rendering:pixelated;width:640px;height:400px}.edition-bottom{margin-top:auto;position:relative;z-index:1;display:flex;justify-content:space-between;border-top:1px solid #4d605133;padding-top:18px;color:#879d8c;font:11px var(--font);letter-spacing:1px}.creator-form{padding:30px 34px 22px}.form-heading h2{font-size:24px;letter-spacing:1px;margin:7px 0}.form-heading p{font-size:14px;color:var(--muted)}.name-label{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:18px 0;gap:20px}input{border:1px solid #3d5149;background:#101f22;padding:7px 12px;border-radius:0;color:var(--ink);width:70%;min-width:0;font-size:16px}fieldset{border:0;padding:0;margin:18px 0 0;min-width:0}legend{font-size:15px;padding:0;margin-bottom:9px;font-weight:550;width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:10px}legend>span{font-size:12px;color:#8fa190;font-weight:400}.choice-grid{display:grid;gap:8px}.choice-grid.two{grid-template-columns:1fr 1fr}.option{text-align:left;padding:10px 12px;background:#1a282a}.option strong{font-size:15px;display:block}.option>span{font-size:12px;color:var(--muted);display:block;margin-top:3px}.option.selected{border-color:#a2ba7b;background:#2a3b31}.option.selected strong{color:#d3e5af}.option.selected strong:after{content:"▣";float:right;color:#bbcf88;font-size:13px}.option.selected>span{color:#b2c39f}.tool-symbol{font-size:17px;color:#adc69b}.primary{background:var(--green);color:#1c2e25;border:1px solid var(--green);font-weight:600;padding:11px 22px}.primary:hover:not(:disabled){background:#d2e4a2;border-color:#deecb7}.start{width:100%;margin-top:7px;letter-spacing:3px}.creation-message{color:var(--green);font-size:12px;min-height:20px;margin-top:13px}.form-footnote{text-align:center;font-size:11px;color:#7b9280;margin-top:10px}.continue{display:block;width:100%;margin-top:7px}button[hidden]{display:none!important}#modal{width:min(720px,93vw);padding:28px 30px}.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}#modalContent h2{font-size:26px;letter-spacing:1px;margin-bottom:15px}#modalContent p{color:#b4c2ae;font-size:15px;line-height:1.9;margin:12px 0}#modalContent ul{padding-left:20px;color:#b4c2ae;line-height:1.9;font-size:15px}#modalContent .warning{color:var(--red)}.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:23px}.modal-actions button{padding:9px 18px}.route-cards{display:grid;gap:12px;margin:20px 0}.route-card{border:1px solid #405248;padding:16px;display:grid;grid-template-columns:1fr auto;gap:8px 18px;background:#1c2d2d}.route-card h3{font-size:18px;color:#d4dfb8}.route-card p{font-size:14px!important;margin:6px 0!important}.route-card .route-cost{color:var(--amber)!important;font-size:13px!important}.route-card button{align-self:center;padding:10px 16px}.route-card.current{border-color:var(--green)}.summary-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.summary-stats div{text-align:center;background:#223532;border:1px solid #405247;padding:14px}.summary-stats strong{font-size:26px;display:block;font-family:monospace;color:var(--green)}.summary-stats span{font-size:13px;color:var(--muted)}#toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,20px);background:#c5d49b;color:#1c3029;padding:10px 18px;border:1px solid #e0e9c2;box-shadow:0 10px 30px #0005;z-index:10;font-size:14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:1500px){.game-layout{grid-template-columns:235px minmax(400px,1fr) 285px;gap:30px}.actions .action{min-height:85px}.narrative{font-size:16px}.action-title{font-size:16px}.action-meta{font-size:13px}.hotspot{font-size:13px}}
+@media(max-width:1150px){.game-layout{grid-template-columns:190px minmax(360px,1fr);gap:20px;padding:20px}.right-panel{grid-column:1/-1;display:grid;grid-template-columns:210px 1fr 1.5fr;gap:25px}.right-panel .section{border:0}.journal #journal{max-height:220px}.chapter{display:none}.creation-art{padding:30px 24px}.creator-form{padding:25px}.creation-art h1{font-size:66px}.creation-grid{grid-template-columns:39% 61%}.topbar{padding:0 22px}}
+@media(max-width:760px){.topbar{padding:0 14px;height:72px;gap:10px}.brand{gap:10px}.brand strong{font-size:19px;letter-spacing:2px}.brand small{font-size:8px;letter-spacing:1px}.brand-mark{width:22px;height:28px;border-width:4px}.topbar nav{gap:0}.topbar button.quiet{font-size:12px;padding:6px}.game-layout{display:flex;flex-direction:column;padding:14px;gap:18px}.center-panel{order:0}.left-panel{order:1;display:grid;grid-template-columns:1fr 1fr;gap:18px}.right-panel{order:2;display:grid;grid-template-columns:1fr 1fr;gap:18px}.journal{grid-column:1/-1}.profile{grid-column:1/-1}.objectives{grid-column:1/-1}.section{padding:12px 0}.scene-head{margin-bottom:10px}.day{font-size:20px}.scene-caption{font-size:10px;left:8px;bottom:3px}.scene-caption button{font-size:10px}.scene-controls{font-size:10px;padding-bottom:12px}.scene-controls>span:last-child{display:none}.hotspot{font-size:10px;padding:3px 4px}.hotspot:before{width:3px;height:3px;margin-right:3px}.location-tag{top:8px;left:8px;font-size:10px}.scene-status{top:14px;right:8px;font-size:10px}.event-panel{padding:14px}.event-heading h1{font-size:20px}.actions{grid-template-columns:1fr}.action{min-height:68px}.action-title{font-size:15px}.action-meta{font-size:13px}.narrative{font-size:15px}.creation-grid{display:block}.creation-art{min-height:150px;height:185px;padding:21px 24px}.creation-art h1{font-size:45px;line-height:1;letter-spacing:6px;margin:18px 0 8px}.creation-art h1 span{display:inline}.creation-art .tagline{font-size:12px;line-height:1.5;letter-spacing:1px}.creation-art .tagline br{display:none}.edition{font-size:10px}.edition-bottom{display:none}.splash-scene{left:90%;bottom:-60px;width:430px;opacity:.45}.splash-scene canvas{width:430px;height:auto}.creator-form{padding:20px}.form-heading h2{font-size:22px}.name-label{margin:15px 0}.option{padding:10px}.option>span{font-size:12px}.creation-message{min-height:20px}.form-footnote{margin-bottom:6px}#creation{max-height:94dvh}footer{padding:12px 14px;flex-wrap:wrap;gap:6px;font-size:11px}footer span:last-child{display:none}#modal{padding:20px}.route-card{display:block}.route-card button{width:100%;margin-top:8px}.summary-stats{gap:7px}.summary-stats div{padding:9px}.summary-stats strong{font-size:23px}}
+.narrative{font-size:16px}.action-meta{font-size:14px}.option>span,.option.selected>span{font-size:14px}.action .disabled-text{font-size:14px}.action .tag{font-size:12px}.creator-form{padding-bottom:25px}
+@media(max-width:760px){.hotspot{font-size:12px}.location-tag{font-size:12px}.scene-status{font-size:11px}.narrative{font-size:16px}.action-meta{font-size:14px}.option>span{font-size:14px}.left-panel{grid-template-columns:1fr}.left-panel .section{grid-column:auto}.supply-grid{grid-template-columns:repeat(4,1fr)}.supply-item{padding:9px 8px}.supply-item span{margin-left:3px;font-size:12px}.supply-item strong{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.context-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--border)}.context-tabs button{padding:5px 9px;font-size:14px;color:var(--muted);background:#162326}.context-tabs button[aria-pressed="true"]{color:var(--green);border-color:#91a575;background:#2b3a31}.present strong{display:block;color:var(--green);font-size:17px}.present p{font-size:14px;color:var(--muted);margin-top:8px}.present{grid-column:1/-1}
+
+</style>
+  
+  
+  
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><strong>余烬宿舍</strong><small>ROOM 404 · AFTER THE SILENCE</small></div></div>
+    <div class="chapter"><span class="tiny-square"></span><span id="chapterText">四号楼 / 自由生存</span></div>
+    <nav aria-label="游戏菜单"><button id="soundBtn" class="quiet" aria-pressed="false">音效：关</button><button id="helpBtn" class="quiet">玩法</button><button id="newBtn" class="quiet">重新开始</button></nav>
+  </header>
+  <main id="game" class="game-layout" inert>
+    <aside class="left-panel" aria-label="角色与物资">
+      <section class="profile"><canvas id="portrait" width="96" height="100" aria-label="玩家像素肖像"></canvas><div id="identity"></div></section>
+      <section class="section"><h2><span>身体状况</span><small>VITALS</small></h2><div id="vitals"></div></section>
+      <section class="section"><h2><span>宿舍补给</span><small>SUPPLIES</small></h2><div id="supplies" class="supply-grid"></div><p class="footnote" id="supplyHint">先清点，再做打算。</p><div id="equipment" class="equipment"></div></section>
+      <section class="section present"><h2><span>此刻</span><small>RIGHT NOW</small></h2><div id="presentStatus" aria-live="polite"></div></section>
+    </aside>
+    <section class="center-panel" aria-label="游戏场景与行动">
+      <div class="scene-head"><div><span id="day" class="day">DAY 01</span><span id="clock">08:00</span></div><span id="weather">阴雨 / 电力中断</span></div>
+      <div id="sceneWrap" class="scene-wrap">
+        <canvas id="scene" width="640" height="400" tabindex="0" aria-label="宿舍像素场景。使用 W A S D 或方向键移动，E 与最近的物件交互。也可以点击场景中的标签。"></canvas>
+        <div class="location-tag"><span class="live-light"></span><span id="locationLabel">四号楼 · 404 宿舍</span></div>
+        <div id="hotspots" class="hotspots"></div>
+        <div id="sceneStatus" class="scene-status"></div>
+        <div class="scene-caption"><span id="sceneCaption">熟悉的房间，陌生的早晨。</span><button id="labelsBtn" class="quiet" aria-pressed="true">标记：开</button></div>
+      </div>
+      <div class="scene-controls"><span><kbd>W A S D</kbd> 移动 <kbd>E</kbd> 交互</span><span>点击场景标签，也能行动</span></div>
+      <section class="event-panel" aria-label="当前事件">
+        <div class="event-heading"><div><span class="eyebrow" id="eventEyebrow">眼前的事</span><h1 id="eventTitle">雨还在下</h1></div><button id="allActions" class="quiet small">全部交互</button></div>
+        <p id="narrative" class="narrative" aria-live="polite"></p>
+        <nav id="contextTabs" class="context-tabs" aria-label="选择交互位置"></nav>
+        <div id="contextNote" class="context-note"></div>
+        <div id="actions" class="actions"></div>
+      </section>
+    </section>
+    <aside class="right-panel" aria-label="据点与生存记录">
+      <section class="base-panel section"><h2><span>这一间，还是家</span><small>404</small></h2><div class="door-visual" id="doorVisual"><span></span><span></span><i></i></div><div id="baseStats"></div></section>
+      <section class="section route-panel" id="routePanel"></section>
+      <section class="section journal"><h2><span>生存手记</span><small>FIELD NOTES</small></h2><div id="journal"></div></section>
+    </aside>
+  </main>
+  <footer><span id="saveStatus">进度自动保存在当前浏览器</span><button id="aboutBtn" class="quiet">关于这个世界</button><span>自由生存 · v0.2</span></footer>
+  <dialog id="creation" aria-labelledby="creationTitle" tabindex="-1">
+    <div class="creation-grid">
+      <section class="creation-art"><div class="edition"><span class="tiny-square"></span> 一间宿舍，一场漫长的清晨</div><h1 id="creationTitle">余烬<span>宿舍</span></h1><p class="tagline">外面的世界失去了秩序。<br>今天，怎样度过。</p><div class="splash-scene"><canvas id="splash" width="640" height="400" aria-label="原创像素风大学宿舍"></canvas></div><div class="edition-bottom"><span>404 / 四号楼</span><span>生存 · 据点 · 选择</span></div></section>
+      <form id="creatorForm" class="creator-form">
+        <div class="form-heading"><span class="eyebrow">序章 · 你的第一天</span><h2>灾难发生时，你是……</h2><p>不是英雄，只是一个想活下去的学生。</p></div>
+        <label class="name-label" for="nameInput">你的名字<input id="nameInput" name="name" maxlength="12" value="林晚" autocomplete="off" required></label>
+        <fieldset><legend>外貌 <span>别人会如何记住你</span></legend><div class="choice-grid two" id="lookChoices"><button type="button" data-look="student" class="option selected" aria-pressed="true"><strong>学生气</strong><span>更容易被自救会接受</span></button><button type="button" data-look="fierce" class="option" aria-pressed="false"><strong>看起来凶</strong><span>能吓退散兵，入伙更难</span></button></div></fieldset>
+        <fieldset><legend>性格 <span id="traitCount">选 2 项 · 已选 2 / 2</span></legend><div class="choice-grid two" id="traitChoices"><button type="button" data-trait="calm" class="option selected" aria-pressed="true"><strong>冷静</strong><span>进门前，多看一眼风险</span></button><button type="button" data-trait="impulsive" class="option" aria-pressed="false"><strong>冲动</strong><span>抢先搜刮，也更易受伤</span></button><button type="button" data-trait="selfish" class="option" aria-pressed="false"><strong>利己</strong><span>藏起额外物资，留下嫌隙</span></button><button type="button" data-trait="helpful" class="option selected" aria-pressed="true"><strong>互助</strong><span>分享换来情报与协助</span></button></div></fieldset>
+        <fieldset><legend>手边的工具 <span>进游戏后，到工具桌拿取</span></legend><div class="choice-grid two" id="weaponChoices"><button type="button" data-weapon="pipe" class="option selected" aria-pressed="true"><strong><span class="tool-symbol">╱</span> 钢管</strong><span>能撬门 · 高噪音 · 可修理</span></button><button type="button" data-weapon="knife" class="option" aria-pressed="false"><strong><span class="tool-symbol">◢</span> 利器</strong><span>安静绕入 · 不宜撬门</span></button></div></fieldset>
+        <p id="creationMessage" class="creation-message" aria-live="polite">冷静观察，互相照应。也许能撑过今晚。</p>
+        <button type="submit" id="startBtn" class="primary start">睁开眼睛</button><button type="button" id="continueBtn" class="continue quiet" hidden>继续上次的生存</button><p class="form-footnote">自由选择行动 · 随时离开，自动存档</p>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="modal" aria-labelledby="modalTitle"><div class="modal-top"><span id="modalEyebrow" class="eyebrow">余烬宿舍</span><button id="closeModal" class="quiet" aria-label="关闭弹窗">关闭</button></div><div id="modalContent"></div><div id="modalActions" class="modal-actions"></div></dialog>
+  <div id="toast" role="status"></div>
+  <noscript>这个游戏需要启用 JavaScript。请用现代浏览器打开 index.html。</noscript>
+<script>
+/* 余烬宿舍 — original deterministic survival rules. No third-party runtime. */
+(function (root) {
+  'use strict';
+  const TRAITS = { calm: '冷静', impulsive: '冲动', selfish: '利己', helpful: '互助' };
+  const ROUTES = { solo: '独自行动', students: '学生自救会', security: '残留保安' };
+  const clamp = (n, lo = 0, hi = 100) => Math.min(hi, Math.max(lo, n));
+  function create(options = {}) {
+    const traits = [...new Set(options.traits || ['calm', 'helpful'])].filter(t => TRAITS[t]);
+    if (traits.length !== 2) throw new Error('请选择两个性格标签');
+    return {
+      version: 2, name: String(options.name || '林晚').trim().slice(0, 12) || '林晚',
+      look: options.look === 'fierce' ? 'fierce' : 'student', traits,
+      weapon: options.weapon === 'knife' ? 'knife' : 'pipe',
+      day: 1, hour: 8, nights: 0, hp: 100, energy: 85, door: 35, noise: 0,
+      food: 3, water: 4, scrap: 3, medicine: 1, durability: 100, equipped: false,
+      counted: false, fortified: false, observed: false, talked: false, support: 0,
+      info: 0, location: 'dorm', trips: 0, returns: 0, looted: false, peeked: false,
+      posture: 'standing', contacted: false, searchedRooms: [], room: '403',
+      bag: { food: 0, water: 0, scrap: 0, medicine: 0 }, encounter: false,
+      route: null, routeSteps: 0, switches: 0, late: false, debt: 0,
+      rested: false, repaired: false, cycle: false, stash: false, dead: false,
+      completed: false, notice: '雨水敲着窗玻璃，手机没有信号。林默蜷在床角，门外偶尔传来脚步声。你坐起身，熟悉的宿舍仍在眼前。',
+      log: [{ day: 1, hour: 8, text: '停电后的第一天。404 宿舍，仍然安全。', kind: 'story' }]
+    };
+  }
+  const has = (s, t) => s.traits.includes(t);
+  function note(s, text, kind = 'story') {
+    s.notice = text;
+    s.log.unshift({ day: s.day, hour: s.hour, text, kind });
+    s.log = s.log.slice(0, 70);
+  }
+  function cost(s, hours = 0.5, energy = 4) {
+    s.energy = clamp(s.energy - energy);
+    let remaining = hours;
+    while (remaining > 0 && s.hp > 0) {
+      const step = Math.min(remaining, 24 - s.hour);
+      s.hour += step; remaining -= step;
+      if (s.hour >= 24) {
+        s.hour = 0; s.day++; s.nights++;
+        let lack = 0;
+        for (const key of ['food', 'water']) { if (s[key] >= 1) s[key]--; else lack++; }
+        const impact = Math.max(8, (s.nights === 1 ? 32 : 26) - s.support * 5);
+        s.door -= impact; s.noise = 0;
+        if (lack) hurt(s, 25 * lack); else s.hp = clamp(s.hp + 5);
+        const breached = s.door <= 0;
+        if (breached) { hurt(s, 70); s.door = 5; }
+        note(s, `午夜。${lack ? '补给不足，饥渴损伤了身体。' : '一天过去，消耗 1 食物和 1 水。'}门外的撞击消耗 ${impact} 门防。${breached ? '门挡被撞开，你负伤把它重新顶住。' : '撞击声终于停了。'}`, lack || breached ? 'danger' : 'story');
+      }
+    }
+    if (energy > 0 && s.energy === 0) s.hp -= 10;
+  }
+  function hurt(s, amount) { s.hp = clamp(s.hp - amount); }
+  function wear(s, amount) { s.durability = clamp(s.durability - amount); }
+  function finish(s) {
+    for (const key of ['hp', 'energy', 'door', 'noise', 'durability']) s[key] = clamp(s[key]);
+    for (const key of ['food', 'water', 'scrap', 'medicine']) s[key] = Math.max(0, s[key]);
+    if (s.hp <= 0 && !s.dead) { s.dead = true; note(s, '你没能回到那盏应急灯下面。这里的每一个决定，都有代价。', 'danger'); }
+    if (s.completed && s.cycle) s.milestone = true;
+  }
+  function entryCost(s, route) {
+    if (route === 'solo') return { food: 0, water: 0, scrap: 0 };
+    const late = s.route !== null || s.late;
+    if (route === 'students') return { food: (s.look === 'student' ? 1 : 2) + (s.stash ? 1 : 0) + (late ? 1 : 0), water: s.look === 'fierce' ? 1 : 0, scrap: 0 };
+    return { food: 1 + (late ? 1 : 0), water: s.look === 'fierce' ? 1 : 0, scrap: 1 };
+  }
+  const afford = (s, c) => Object.entries(c).every(([key, n]) => s[key] >= n);
+  function pay(s, c) { for (const key in c) s[key] -= c[key]; }
+  function actions(s, context = 'all') {
+    if (s.dead) return [];
+    const a = [];
+    const add = (id, label, detail, group, disabled = '', danger = false, trait = '') => {
+      if (context === 'all' || context === group || s.encounter) a.push({ id, label, detail, group, disabled, danger, trait });
+    };
+    if (s.encounter) {
+      if (s.look === 'fierce') add('intimidate', '压低声音，逼他让路', '凶相：保住全部物资；噪音 +8', 'encounter', '', false, '外貌 · 凶相');
+      else add('negotiate', '递出学生证，谈一笔交换', '学生气：交出 1 瓶水，换来西侧情报', 'encounter', s.bag.water < 1 ? '背包里没有水' : '', false, '外貌 · 学生气');
+      if (has(s, 'helpful')) add('helpStranger', '分一份食物，互相照应', '食物 −1；健康 +6，情报 +1', 'encounter', s.bag.food < 1 ? '没有食物可分享' : '', false, '互助');
+      if (has(s, 'selfish')) add('hideLoot', '藏起战利品，假装一无所获', '多留 2 份食物；被自救会记下，入伙配额 +1', 'encounter', '', false, '利己');
+      add('backAway', '绕开他，沿墙撤离', '健康 −8，体力 −8；保住战利品', 'encounter');
+      return a;
+    }
+    if (s.location === 'corridor') {
+      add('wait', '站在走廊等半小时', '时间 +30 分钟；体力 −2', 'pause');
+      if (!s.peeked && has(s, 'calm')) add('peek', '先听门后的动静', '预判风险；本次搜索受伤减少，+30 分钟', 'room', '', false, '冷静');
+      if (!s.looted) {
+        const broken = s.durability <= 0 ? '工具已损坏，先回宿舍修理' : '';
+        if (s.weapon === 'pipe') add('pry', '用钢管撬开房门', `食物 +${s.room === '403' ? 3 : 2} / 水 +2 / 零件 +2；高噪音、耐久 −35`, 'room', broken);
+        else add('quiet', '割开纱窗，从侧窗进入', `食物 +${s.room === '403' ? 3 : 2} / 水 +2 / 零件 +2；低噪音、耐久 −25`, 'room', broken);
+        if (has(s, 'impulsive')) add('rushLoot', '抢在脚步声之前冲进去', '额外食物 +1；健康 −24，耐久 −40', 'room', broken, true, '冲动');
+      }
+      const carried = Object.values(s.bag).some(n => n > 0);
+      add('return', carried ? '带上战利品，返回 404' : '回到 404 宿舍', carried ? '物资入库；本次噪音将带来撤离风险' : '推开熟悉的那扇门', 'door');
+      add('stairs', '强行走下楼梯', '楼下有成群感染者。当前装备无法对抗', 'stairs', '', true);
+      return a;
+    }
+    if (s.posture !== 'standing') add('standUp', s.posture === 'lying' ? '掀开被子，起床' : s.posture === 'sitting' ? '放下书，站起来' : '离开窗边', '随时起身，回到房间里活动', s.posture === 'lying' ? 'bed' : s.posture === 'sitting' ? 'chair' : 'window');
+    if (s.posture !== 'lying') add('lieDown', '上床躺下', '钻进被窝；保持躺着，直到你起身', 'bed');
+    if (s.posture !== 'sitting') add('sitDown', '拉开椅子坐下', '在自己的书桌前坐一会', 'chair');
+    const waitLabel = s.posture === 'lying' ? '躺着等半小时' : s.posture === 'sitting' ? '坐着等半小时' : s.posture === 'window' ? '在窗边等半小时' : '静静待半小时';
+    add('wait', waitLabel, `时间 +30 分钟；体力 +${s.posture === 'lying' ? 8 : s.posture === 'sitting' ? 5 : 2}`, s.posture === 'lying' ? 'bed' : s.posture === 'sitting' ? 'chair' : s.posture === 'window' ? 'window' : 'pause');
+    add('readBook', '翻一会儿桌上的书', '坐着看书 1 小时；体力 +10', 'chair');
+    add('watchRain', '靠在窗边看雨', '时间 +30 分钟；体力 +3，留在窗边', 'window');
+    add('chat', '和林默随便聊聊', '不谈计划，只聊聊从前；+30 分钟', 'roommate');
+    add('listenRadio', '调到校园频道听一会', '时间 +30 分钟；可以听到其他幸存者的声音', 'radio');
+    add('eat', '拆一包食物慢慢吃', '食物 −1；体力 +18、健康 +3；+30 分钟', 'cabinet', !s.counted ? '储物柜还没有清点' : s.food < 1 ? '没有食物了' : '');
+    if (!s.counted) add('inventory', '清点储物柜', '看看柜子里还剩多少食物、饮水和日用品', 'cabinet');
+    if (!s.equipped) add('equip', s.weapon === 'pipe' ? '拿上床架旁的钢管' : '拿上桌面的利器', '第一件工具；+30 分钟', 'workbench');
+    if (!s.fortified) add('fortify', '把书桌抵在门后', '门防 +50；零件 −1，耗时 1 小时', 'door', !s.counted ? '先清点储物柜' : s.scrap < 1 ? '需要 1 个零件' : '');
+    if (s.fortified && s.door < 80) add('mendDoor', '补牢松动的门挡', '门防 +30；零件 −1', 'door', s.scrap < 1 ? '需要 1 个零件' : '');
+    if (!s.observed) add('observe', '从门缝观察走廊', '情报 +1；确认脚步声与侧窗位置', 'window');
+    if (!s.talked) {
+      add('talk', '问问室友林默的情况', '情报 +1，获得值守帮助；+30 分钟', 'roommate');
+      if (has(s, 'helpful')) add('share', '和林默分一份食物', '食物 −1；协助 +2、绷带 +1、情报 +2', 'roommate', !s.counted ? '先清点储物柜' : s.food < 1 ? '需要 1 份食物' : '', false, '互助');
+    }
+    if (s.equipped && s.durability < 100) add('repair', '修理手中的工具', '耐久恢复至 100；零件 −1，耗时 1 小时', 'workbench', s.scrap < 1 ? '需要 1 个零件' : '');
+    if (s.hp < 100) add('heal', '清洗伤口并包扎', '健康 +32；绷带 −1', 'bed', s.medicine < 1 ? '没有绷带' : '');
+    add('rest', '喝点水，靠床休整', '健康 +16 / 体力 +30；水 −1，耗时 2 小时', 'bed', !s.counted ? '先清点补给' : s.water < 1 ? '需要 1 瓶水' : '');
+    add('sleep', '躺下睡到早上八点', `睡眠 ${s.hour < 8 ? 8 - s.hour : 32 - s.hour} 小时；体力 +30。跨午夜消耗补给并结算门外冲击`, 'bed', '', true);
+    add('depart', '推门去走廊', s.nights < 2 ? '外面脚步密集；可能重伤，空手出门可能死亡' : s.searchedRooms.length >= 2 ? '本层两间屋子的物资已搜过，仍可以出去走走' : '看看本层的相邻房间', 'door', '', s.nights < 2 || !s.equipped || s.durability === 0);
+    if (s.contacted) {
+      if (s.route === null) add('routes', '和频道里的幸存者联系', '可以独行、加入自救会或保安，也可以暂不回应', 'radio');
+      else {
+        if (s.routeSteps === 0) {
+          if (s.route === 'solo') add('soloStep', '独自守住西侧缺口', '所有补给归自己；门防 −20，体力 −20', 'radio', '', true);
+          if (s.route === 'students') {
+            add('studentStep', '交配额，参加物资分配', '食物 −1；值守庇护 +15 门防，分配不公损失 1 水', 'radio', s.food < 1 ? '每日配额需要 1 份食物' : '');
+            if (has(s, 'helpful')) add('mediate', '公开配额，调解争执', '食物 −1；保住饮水，额外获得 1 卷绷带', 'radio', s.food < 1 ? '每日配额需要 1 份食物' : '', false, '互助');
+          }
+          if (s.route === 'security') add('securityStep', '交配额，轮值西门', '水 −1 / 零件 −1；门防 +25，工具耐久 −15', 'radio', s.water < 1 || s.scrap < 1 ? '需要 1 瓶水和 1 个零件' : '');
+        }
+        add('routes', '重新考虑自己的路线', s.route === 'solo' ? '晚加入需额外交物资，并进入观察期' : '退出损失 1 食物和 10 门防，并被记下一笔', 'radio');
+      }
+    }
+    return a;
+  }
+  function apply(state, id, payload) {
+    const s = JSON.parse(JSON.stringify(state));
+    if (s.dead) return { state, ok: false, reason: '本次生存已结束' };
+    if (id === 'chooseRoute') {
+      if (s.location !== 'dorm' || !s.contacted || !ROUTES[payload]) return { state, ok: false, reason: '还没听到校园频道里的联系方式' };
+      if (s.route === payload) return { state, ok: false, reason: '你已经在这条路线上' };
+      const fee = entryCost(s, payload);
+      const exitFood = s.route && s.route !== 'solo' ? 1 : 0;
+      if (!afford(s, { ...fee, food: fee.food + exitFood })) return { state, ok: false, reason: '补给不足，暂时无法承担入伙或退出代价' };
+      if (s.route) {
+        s.switches++;
+        s.late = true;
+        if (s.route !== 'solo') { s.food--; s.door -= 10; s.debt++; s.support = Math.max(0, s.support - 1); }
+      }
+      pay(s, fee);
+      s.route = payload; s.routeSteps = 0;
+      if (payload === 'solo') note(s, '你关掉了对讲机。物资都归自己，但走廊两头的门，不可能永远由一个人守住。', 'choice');
+      else {
+        s.support++; s.door += 10;
+        const probation = s.late || s.look === 'fierce';
+        note(s, `你加入了${ROUTES[payload]}，交出 ${fee.food} 食物、${fee.water} 水、${fee.scrap} 零件。${probation ? '对方要求先过观察期，今晚不能免值守。' : '学生证让对方放下戒心，为你安排了轮班。'}${exitFood ? '旧组织收走最后一份配额，并记下了你的离开。' : ''}`, 'choice');
+      }
+      finish(s); return { state: s, ok: true };
+    }
+    const allowed = actions(s).find(a => a.id === id);
+    if (!allowed || allowed.disabled) return { state, ok: false, reason: allowed?.disabled || '当前无法进行这个行动' };
+    if (id === 'routes') return { state, ok: true, modal: 'routes' };
+    if (!['lieDown', 'sitDown', 'standUp', 'wait', 'readBook', 'watchRain', 'sleep', 'heal', 'rest'].includes(id)) s.posture = 'standing';
+    switch (id) {
+      case 'lieDown': s.posture = 'lying'; note(s, `你爬上自己的床，${s.equipped ? '把工具放在床边，' : ''}拉过有些潮的薄被。雨声隔着窗帘传来。你可以就这样躺着。`); break;
+      case 'sitDown': s.posture = 'sitting'; note(s, '椅子轻轻响了一声。你坐到桌前，电脑早已熄灭，摊开的书还停在昨天那一页。'); break;
+      case 'standUp': s.posture = 'standing'; note(s, '你撑起身，重新站在房间里。'); break;
+      case 'wait': {
+        const gain = s.posture === 'lying' ? 8 : s.posture === 'sitting' ? 5 : 2;
+        cost(s, 0.5, s.location === 'corridor' ? 2 : 0);
+        if (s.location === 'dorm' && s.hp > 0) s.energy += gain;
+        note(s, s.hp <= 0 ? '等待中，门外的危险与饥渴终于压垮了你。' : s.posture === 'lying' ? '半小时过去。你仍躺在被窝里，盯着床板上的一道旧划痕。身体慢慢放松下来。' : s.posture === 'sitting' ? '你没有起身。半小时里，雨声和椅脚偶尔的轻响填满了房间。' : '你安静地待了半小时。远处的声音时近时远。'); break;
+      }
+      case 'readBook': s.posture = 'sitting'; cost(s, 1, 0); if (s.hp > 0) s.energy += 10; note(s, '你坐在椅子上翻书。有些句子读了好几遍也没记住，但这一小时没有那么难熬。'); break;
+      case 'watchRain': s.posture = 'window'; cost(s, 0.5, 0); if (s.hp > 0) s.energy += 3; note(s, '你靠在窗边。雨滴沿玻璃滑落，楼下有一把被风吹翻的伞。你没有急着离开。'); break;
+      case 'chat': cost(s, 0.5, 0); note(s, ['林默提起食堂难吃的面条，说着说着笑了一下。屋里短暂地像从前一样。', '“停电前，我还在赶论文。”林默低声说。你们沉默了一会儿，听着窗外的雨。', '你们聊到以前总是响错时间的闹钟。林默靠在床边，声音比刚才轻松了一些。'][(s.day + Math.floor(s.hour)) % 3]); break;
+      case 'listenRadio': if (!s.contacted) s.info++; s.contacted = true; cost(s, 0.5, 0); note(s, '电流声中传来两个频道：东翼的学生自救会，西门的残留保安。他们留下了联系方式。你没有立刻作出承诺。', 'info'); break;
+      case 'eat': s.food--; cost(s, 0.5, 0); if (s.hp > 0) { s.energy += 18; s.hp += 3; } note(s, '你慢慢吃完一份食物，把空包装折好。胃里暖了一点。食物 −1，体力 +18。', 'good'); break;
+      case 'inventory': s.counted = true; cost(s, 1, 3); note(s, `柜子里剩下 ${s.food} 份食物、${s.water} 瓶水、${s.scrap} 个修理零件和 ${s.medicine} 卷绷带。你记下了这些数量。`, 'good'); break;
+      case 'equip': s.equipped = true; cost(s); note(s, s.weapon === 'pipe' ? '钢管握在手里很沉。能撬开门，也会把整条走廊惊醒。' : '你把利器缠好防滑胶带。适合割开障碍、安静靠近，无法硬撬锁住的门。', 'good'); break;
+      case 'fortify': s.scrap--; s.door += 50; s.fortified = true; cost(s, 1, 10); note(s, '书桌卡住门把，床架顶住门板。门防 +50。现在有了一道真正的屏障。', 'good'); break;
+      case 'mendDoor': s.scrap--; s.door += 30; cost(s, 1, 8); note(s, '重新楔紧门挡。门防 +30，零件 −1。', 'good'); break;
+      case 'observe': s.observed = true; s.info++; cost(s); note(s, '楼梯下有拖行声。403 房门锁着，但连通阳台的纱窗可以割开。等两晚，游荡者会逐渐散开。', 'info'); break;
+      case 'talk': s.talked = true; s.support++; s.info++; cost(s); note(s, '林默说：自救会在东翼，几名保安守着西门。“我帮你盯门，你别一个人冲下去。”', 'info'); break;
+      case 'share': s.talked = true; s.food--; s.medicine++; s.support += 2; s.info += 2; cost(s); note(s, '你把饼干分成两半。林默拿出一卷绷带，答应帮忙守夜，还画出了侧窗的位置。互助让今晚的冲击减少。', 'good'); break;
+      case 'repair': s.scrap--; s.durability = 100; s.repaired = s.returns > 0 || s.repaired; cost(s, 1, 5); note(s, '重新固定接缝，修好手中的工具。耐久恢复至 100。带出去的装备，又能信任一次。', 'good'); break;
+      case 'heal': s.medicine--; s.hp += 32; cost(s, 0.5, 0); note(s, '消毒、压住伤口，再缠紧绷带。健康 +32。', 'good'); break;
+      case 'rest': s.water--; cost(s, 2, 0); if (s.hp > 0) { s.hp += 16; s.energy += 30; } s.rested = s.returns > 0 || s.rested; note(s, '在床边喝掉一瓶水，慢慢休整了两小时。健康 +16，体力 +30。窗外的天依旧是灰色的。', 'good'); break;
+      case 'sleep': {
+        s.posture = 'lying'; cost(s, s.hour < 8 ? 8 - s.hour : 32 - s.hour, 0);
+        if (s.hp > 0) { s.energy += 30; s.rested = s.returns > 0 || s.rested; }
+        note(s, s.hp > 0 ? '你醒来时已是早上八点，仍躺在自己的床上。薄被下的身体暖了一些，窗外的雨还在下。' : '你没能从这一次睡眠中醒来。', s.hp > 0 ? 'story' : 'danger');
+        break;
+      }
+      case 'depart': {
+        if (!s.equipped) { s.hp = 0; note(s, '你空手推开门。门后的身影扑来，你连挡住它的东西都没有。空手外探失败。', 'danger'); s.dead = true; break; }
+        if (s.durability <= 0) { hurt(s, 45); note(s, '损坏的工具在门边脱手。你负伤退回宿舍；先修理，再出门。', 'danger'); break; }
+        if (s.energy < 15) { hurt(s, 20); note(s, '双腿发软，你没能走到走廊尽头。退回宿舍休整后再试。', 'danger'); break; }
+        if (s.nights < 2) hurt(s, 55);
+        s.location = 'corridor'; s.posture = 'standing'; s.trips++; s.room = ['403', '402'].find(r => !s.searchedRooms.includes(r)) || '403'; s.looted = s.searchedRooms.includes(s.room); s.peeked = false; s.noise = 0;
+        s.bag = { food: 0, water: 0, scrap: 0, medicine: 0 };
+        if (s.returns > 0 && s.rested && s.repaired) s.cycle = true;
+        cost(s, 0.5, 8);
+        note(s, s.nights < 2 ? '你撞上尚未散去的游荡者，肩膀被撕开一道伤口。健康 −55。门就在身后。' : s.looted ? '你再次来到走廊。搜过的房间里只剩空柜子和散落的纸张。' : `你轻轻带上 404 的门。${s.room} 的房间里，或许还有留下来的补给。`, s.nights < 2 ? 'danger' : 'story');
+        break;
+      }
+      case 'peek': s.peeked = true; s.info++; cost(s, 0.5, 2); note(s, '你听出拖行声来自楼梯，而不是房间。钢管会制造 48 噪音，利器只产生 12；先观察能减少这次受伤。', 'info'); break;
+      case 'pry': case 'quiet': case 'rushLoot': {
+        const rush = id === 'rushLoot', quiet = id === 'quiet';
+        const damage = rush ? 24 : Math.max(0, (quiet ? 10 : 14) - (s.peeked ? 8 : 0) - (s.support ? 3 : 0));
+        hurt(s, damage); wear(s, rush ? 40 : quiet ? 25 : 35);
+        s.noise += rush ? 58 : quiet ? 12 : 48;
+        s.bag = { food: (s.room === '403' ? 3 : 2) + (rush ? 1 : 0), water: 2, scrap: 2, medicine: 1 };
+        s.searchedRooms.push(s.room); s.looted = true; s.encounter = s.searchedRooms.length === 1; cost(s, 1, 12);
+        note(s, `${quiet ? '纱窗悄无声息地裂开，你侧身钻进房间。' : rush ? '你抢先冲进房间，把最后一包饼干塞进背包。' : '门锁在钢管下崩开，撞击声传遍走廊。'}找到 ${s.bag.food} 食物、2 水、2 零件和 1 绷带；健康 −${damage}。${s.encounter ? '转身时，一个陌生学生挡住了归路。' : '背包已经装满，可以回家了。'}`, damage > 15 ? 'danger' : 'good');
+        break;
+      }
+      case 'intimidate': s.encounter = false; s.noise += 8; cost(s, 0.5, 3); note(s, '你抬起头，盯着他的眼睛。他看了看你的脸，往旁边退了一步。凶相让你保住了全部补给。', 'choice'); break;
+      case 'negotiate': s.bag.water--; s.encounter = false; s.info++; cost(s, 0.5, 2); note(s, '“我也是这里的学生。”一张学生证、一瓶水，换来一句提醒：保安在西侧招人，但必须值夜。', 'choice'); break;
+      case 'helpStranger': s.bag.food--; s.hp += 6; s.info++; s.encounter = false; cost(s, 0.5, 0); note(s, '你分出一份食物。他替你包好渗血的肩头，还告诉你自救会的敲门暗号。', 'choice'); break;
+      case 'hideLoot': s.bag.food += 2; s.stash = true; s.encounter = false; cost(s, 0.5, 3); note(s, '你把另两包饼干藏进外套，摊开空手。他没有追问，但自救会的人似乎看见了。', 'choice'); break;
+      case 'backAway': s.encounter = false; hurt(s, 8); cost(s, 0.5, 8); note(s, '你从倒下的柜子后绕过去。碎玻璃划伤小腿，但背包还在。健康 −8。', 'danger'); break;
+      case 'return': {
+        const carried = Object.values(s.bag).some(n => n > 0);
+        const ambush = s.noise >= 45 ? 12 : 0;
+        hurt(s, ambush); s.location = 'dorm'; cost(s, 0.5, 5);
+        const report = `${s.bag.food} 食物、${s.bag.water} 水、${s.bag.scrap} 零件、${s.bag.medicine} 绷带`;
+        for (const key in s.bag) s[key] += s.bag[key];
+        s.bag = { food: 0, water: 0, scrap: 0, medicine: 0 };
+        if (carried) { s.returns++; s.info++; s.counted = true; s.contacted = true; }
+        s.noise = 0;
+        note(s, carried ? `你回到 404，入库：${report}。${ambush ? '破门声引来的游荡者堵住归路，健康再 −12。' : '没有东西跟过来。'}熟悉的床、书桌和窗帘，让你稍微放松了一点。` : '你回到了宿舍。门轻轻合上，房间里的东西仍在原处。', 'good');
+        break;
+      }
+      case 'stairs': s.hp = 0; s.dead = true; note(s, '楼梯间的应急灯下，密密麻麻的身影转过头来。你没有足够的装备，也没有退路。强行下楼失败。', 'danger'); break;
+      case 'soloStep': s.door -= 20; cost(s, 2, 20); hurt(s, 5); s.water++; s.routeSteps++; s.completed = true; note(s, '你一个人堵住西侧缺口，捡回 1 瓶水，门防 −20、健康 −5。守住一个房间尚且勉强，整层楼需要更多双手。独行路线的第一步完成。', 'choice'); break;
+      case 'studentStep': case 'mediate': s.food--; s.door += 15; s.hp += 8; s.routeSteps++; s.completed = true; if (id === 'mediate') s.medicine++; else s.water = Math.max(0, s.water - 1); cost(s, 1, 5); note(s, id === 'mediate' ? '你公开了配额清单，平息了“谁多拿一瓶水”的争执。交出 1 食物，获得值守庇护和 1 卷绷带。互助改变了这场内斗。' : '你交出 1 食物换来值守庇护，却在分配中少拿了 1 瓶水。有人低声说：下次得站对人。自救会的第一步完成。', 'choice'); break;
+      case 'securityStep': s.water--; s.scrap--; s.door += 25; wear(s, 15); cost(s, 2, 15); s.routeSteps++; s.completed = true; note(s, '你交出 1 水和 1 零件，在西门值完第一班。门防 +25，工具耐久 −15。庇护确实存在，但这里不接受临时反悔。保安路线的第一步完成。', 'choice'); break;
+    }
+    finish(s);
+    return { state: s, ok: true };
+  }
+  function hydrate(raw) {
+    try {
+      const s = typeof raw === 'string' ? JSON.parse(raw) : JSON.parse(JSON.stringify(raw));
+      if (!s || ![1, 2].includes(s.version) || !['student', 'fierce'].includes(s.look) || !['pipe', 'knife'].includes(s.weapon)) return null;
+      if (s.version === 1) {
+        s.version = 2; s.posture = 'standing'; s.contacted = s.returns > 0 || s.route !== null;
+        s.searchedRooms = ['403', '402'].slice(0, Math.min(2, s.returns + (s.location === 'corridor' && s.looted ? 1 : 0)));
+        s.room = s.trips > 1 ? '402' : '403';
+      }
+      if (!['standing', 'lying', 'sitting', 'window'].includes(s.posture) || typeof s.contacted !== 'boolean') return null;
+      if (!['403', '402'].includes(s.room) || !Array.isArray(s.searchedRooms) || s.searchedRooms.some(r => !['403', '402'].includes(r)) || new Set(s.searchedRooms).size !== s.searchedRooms.length) return null;
+      if (s.location === 'corridor' && s.posture !== 'standing') return null;
+      if (!Array.isArray(s.traits) || new Set(s.traits).size !== 2 || s.traits.some(t => !TRAITS[t])) return null;
+      if (!['dorm', 'corridor'].includes(s.location) || (s.route !== null && !ROUTES[s.route])) return null;
+      for (const key of ['day', 'hour', 'nights', 'hp', 'energy', 'door', 'noise', 'food', 'water', 'scrap', 'medicine', 'durability', 'support', 'info', 'trips', 'returns', 'routeSteps', 'switches', 'debt']) if (!Number.isFinite(s[key]) || s[key] < 0) return null;
+      for (const key of ['counted', 'fortified', 'observed', 'talked', 'equipped', 'looted', 'peeked', 'encounter', 'rested', 'repaired', 'cycle', 'stash', 'dead', 'completed', 'late']) if (typeof s[key] !== 'boolean') return null;
+      if (!s.bag || ['food', 'water', 'scrap', 'medicine'].some(k => !Number.isFinite(s.bag[k]) || s.bag[k] < 0)) return null;
+      if (!Array.isArray(s.log) || s.log.some(l => typeof l.text !== 'string' || !Number.isFinite(l.day) || !Number.isFinite(l.hour))) return null;
+      if (typeof s.name !== 'string' || s.name.length > 12 || typeof s.notice !== 'string' || s.hour >= 24 || s.returns > s.trips) return null;
+      return JSON.parse(JSON.stringify(s));
+    } catch (_) { return null; }
+  }
+  const api = { create, apply, actions, entryCost, hydrate, TRAITS, ROUTES };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.DormEngine = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+/* Original procedural pixel scenes and 32×48 character animation. */
+(function () {
+  'use strict';
+  const P = { ink: '#101c21', wall: '#3b4d50', wallLight: '#506363', floor: '#394647', seam: '#303c3f', wood: '#766853', woodDark: '#493e35', mint: '#a5c78b', blue: '#609999', red: '#a46355' };
+  const rect = (c, x, y, w, h, color) => { c.fillStyle = color; c.fillRect(Math.round(x), Math.round(y), w, h); };
+  function line(c, x, y, w, color) { rect(c, x, y, w, 1, color); }
+  function text(c, str, x, y, color = '#b9c4b6', size = 10) { c.fillStyle = color; c.font = `${size}px monospace`; c.fillText(str, x, y); }
+  function shadow(c, x, y, w, h) { rect(c, x + 6, y + 8, w, h, '#243136'); }
+  function bed(c, x, y, alt = false) {
+    shadow(c, x, y, 70, 105);
+    rect(c, x, y, 70, 108, '#1a282d');
+    rect(c, x + 4, y + 4, 62, 97, '#728283');
+    rect(c, x + 7, y + 8, 56, 83, alt ? '#626f65' : '#597c7e');
+    rect(c, x + 9, y + 27, 52, 67, alt ? '#6b766a' : '#52777a');
+    for (let j = 31; j < 90; j += 10) line(c, x + 11, y + j, 49, alt ? '#788071' : '#638a89');
+    rect(c, x + 14, y + 8, 41, 17, '#b1b4a0');
+    rect(c, x + 17, y + 9, 36, 11, '#c9c8af');
+    rect(c, x + 1, y - 6, 4, 119, '#627574');
+    rect(c, x + 65, y - 6, 4, 119, '#627574');
+    rect(c, x, y - 6, 70, 4, '#85928a');
+    rect(c, x, y + 100, 70, 4, '#96a096');
+    rect(c, x + 3, y + 105, 5, 10, '#223237');
+    rect(c, x + 60, y + 105, 5, 10, '#223237');
+    // Folded campus hoodie.
+    rect(c, x + 40, y + 67, 17, 21, '#3e5153');
+    rect(c, x + 43, y + 69, 11, 6, '#9ca891');
+  }
+  function desk(c, x, y, width = 94) {
+    shadow(c, x, y, width, 34);
+    rect(c, x + 4, y + 25, 5, 29, '#332f2b');
+    rect(c, x + width - 10, y + 25, 5, 29, '#332f2b');
+    rect(c, x, y + 9, width, 26, '#504536');
+    rect(c, x, y, width, 24, '#8a795b');
+    rect(c, x, y, width, 3, '#a39472');
+    line(c, x + 3, y + 20, width - 6, '#6a5a44');
+    rect(c, x + 12, y - 10, 28, 23, '#263238');
+    rect(c, x + 15, y - 7, 22, 15, '#395055');
+    rect(c, x + 9, y + 12, 36, 7, '#afb2a0');
+    line(c, x + 12, y + 14, 27, '#6c7c76');
+    rect(c, x + width - 29, y + 4, 12, 15, '#a87360');
+    rect(c, x + width - 27, y + 1, 12, 13, '#bec1a5');
+    line(c, x + width - 25, y + 5, 7, '#808d7d');
+  }
+  function cabinet(c, x, y) {
+    shadow(c, x, y, 65, 84);
+    rect(c, x, y, 65, 85, '#213337');
+    rect(c, x + 3, y + 2, 59, 76, '#61716b');
+    rect(c, x + 6, y + 6, 25, 67, '#718079');
+    rect(c, x + 34, y + 6, 25, 67, '#53675f');
+    for (let j = 13; j < 25; j += 4) { line(c, x + 10, y + j, 17, '#485f57'); line(c, x + 38, y + j, 17, '#3f534d'); }
+    rect(c, x + 25, y + 36, 3, 8, '#b8bba2');
+    rect(c, x + 37, y + 36, 3, 8, '#b8bba2');
+    rect(c, x + 6, y + 80, 4, 8, '#15262a');
+    rect(c, x + 56, y + 80, 4, 8, '#15262a');
+    rect(c, x + 15, y - 11, 29, 11, '#9b8966');
+    rect(c, x + 28, y - 11, 4, 10, '#b1ac8c');
+  }
+  function plant(c, x, y) {
+    rect(c, x - 7, y, 15, 12, '#9b7360'); rect(c, x - 9, y - 2, 19, 4, '#c09873');
+    rect(c, x, y - 22, 2, 22, '#4c775c');
+    rect(c, x - 9, y - 18, 10, 7, '#70956b'); rect(c, x + 2, y - 26, 10, 7, '#547e60');
+    rect(c, x - 5, y - 29, 6, 11, '#83a277'); rect(c, x + 3, y - 12, 10, 5, '#87a678');
+  }
+  function bottle(c, x, y) { rect(c, x + 2, y, 4, 3, '#b6cbbd'); rect(c, x, y + 3, 8, 13, '#78a5a2'); rect(c, x + 1, y + 7, 6, 5, '#ccd0b8'); }
+  function floor(c, x, y, w, h, corridor = false) {
+    rect(c, x, y, w, h, corridor ? '#343f43' : P.floor);
+    for (let r = 0; r < h; r += 24) {
+      for (let col = 0; col < w; col += 32) {
+        rect(c, x + col, y + r, 31, 23, (r / 24 + col / 32) % 3 === 0 ? '#3d4a4a' : corridor ? '#374247' : '#404d4c');
+        line(c, x + col + 1, y + r + 1, 28, '#455251');
+        if ((col + r) % 5 === 0) { rect(c, x + col + 10, y + r + 10, 2, 1, '#56605b'); rect(c, x + col + 17, y + r + 16, 3, 1, '#2e3d3f'); }
+      }
+    }
+  }
+  function sprite(c, x, y, appearance = 'student', frame = 0, direction = 'down', wounded = false, equipped = null, scale = 1) {
+    c.save(); c.translate(Math.round(x), Math.round(y)); c.scale(scale, scale);
+    rect(c, -11, -2, 23, 5, '#1b2b2d'); rect(c, -8, 2, 17, 2, '#203232');
+    const stride = frame ? Math.sin(frame * Math.PI / 2) * 3 : 0;
+    const bob = frame ? Math.abs(Math.sin(frame * Math.PI / 2)) : Math.sin(Date.now() / 700) > .4 ? 1 : 0;
+    c.translate(0, -bob);
+    const top = appearance === 'fierce' ? '#92755c' : '#869d78';
+    const dark = appearance === 'fierce' ? '#635441' : '#536d62';
+    rect(c, -7, -16, 6, 14 + stride, '#2a3d4d'); rect(c, 2, -16, 6, 14 - stride, '#344b59');
+    rect(c, -8, -3 + stride, 8, 4, '#bec5b4'); rect(c, 2, -3 - stride, 9, 4, '#aab7ab');
+    rect(c, -9, -30, 18, 18, dark); rect(c, -7, -29, 14, 15, top);
+    rect(c, -2, -29, 4, 14, '#c6c8b0'); line(c, -7, -14, 15, '#a7b497');
+    rect(c, -12, -28 + stride, 4, 12, top); rect(c, 9, -28 - stride, 4, 12, dark);
+    rect(c, -12, -17 + stride, 4, 5, '#c4987c'); rect(c, 9, -17 - stride, 4, 5, '#d0a88a');
+    if (direction === 'up') { rect(c, -8, -28, 16, 16, '#6d7054'); rect(c, -6, -25, 12, 10, '#89916b'); rect(c, -4, -27, 8, 2, '#a4ac81'); }
+    else { rect(c, -7, -28, 2, 13, '#3e5147'); rect(c, 6, -28, 2, 13, '#3e5147'); }
+    rect(c, -3, -33, 6, 5, '#bb8d71');
+    rect(c, -7, -42, 15, 12, '#d0aa86'); rect(c, -5, -39, 13, 8, '#deb893');
+    rect(c, -8, -44, 15, 5, '#202d30'); rect(c, -9, -41, 4, 9, '#29363a'); rect(c, -6, -45, 9, 3, '#354145');
+    rect(c, 4, -42, 4, appearance === 'fierce' ? 2 : 7, '#253235');
+    if (direction !== 'up') {
+      const look = direction === 'left' ? -3 : direction === 'right' ? 3 : 0;
+      rect(c, -4 + look, -36, 2, 2, '#273233'); rect(c, 3 + look, -36, 2, 2, '#273233');
+      if (appearance === 'student') { line(c, -5 + look, -37, 11, '#6c7766'); rect(c, -5 + look, -37, 5, 4, '#6c7766'); rect(c, -4 + look, -36, 3, 2, '#aeb7a0'); }
+      else { line(c, -4 + look, -38, 3, '#3d3631'); line(c, 3 + look, -38, 3, '#3d3631'); }
+      line(c, -1, -31, 4, '#9b6c56');
+    } else rect(c, -7, -42, 14, 11, '#2a3638');
+    if (wounded) { rect(c, -8, -23, 6, 4, '#ae6353'); rect(c, 4, -11, 3, 4, '#8e594f'); }
+    if (equipped === 'pipe') { rect(c, 13, -32 - stride, 3, 31, '#9ea9a1'); rect(c, 14, -32 - stride, 2, 26, '#c5c6b0'); rect(c, 12, -17 - stride, 5, 5, '#c6997a'); }
+    if (equipped === 'knife') { rect(c, 13, -23 - stride, 2, 11, '#bfc9be'); rect(c, 12, -14 - stride, 3, 6, '#6e5b49'); }
+    c.restore();
+  }
+  function dorm(c, s, t) {
+    rect(c, 0, 0, 640, 400, '#142328');
+    // Rain and campus silhouette beyond the window.
+    rect(c, 244, 37, 148, 75, '#6b8b85');
+    for (let i = 0; i < 9; i++) { const x = 244 + i * 18; rect(c, x, 64 - (i % 3) * 9, 15, 48, '#405f62'); for (let k = 0; k < 3; k++) rect(c, x + 4, 70 + k * 10, 3, 4, i === 5 ? '#9f9674' : '#779086'); }
+    floor(c, 58, 110, 524, 240);
+    rect(c, 47, 49, 546, 65, P.wall); rect(c, 47, 49, 546, 6, P.wallLight);
+    rect(c, 47, 107, 546, 7, '#26393c');
+    rect(c, 47, 49, 11, 308, '#52625e'); rect(c, 582, 49, 11, 308, '#33464a');
+    rect(c, 47, 350, 546, 12, '#243639'); rect(c, 47, 350, 546, 3, '#66716a');
+    // Blue-grey window, with slim curtains.
+    rect(c, 236, 42, 164, 68, '#233c41'); rect(c, 244, 48, 148, 52, '#688983');
+    for (let i = 0; i < 9; i++) { rect(c, 245 + i * 18, 75 - i % 3 * 8, 14, 25 + i % 3 * 8, '#425f61'); rect(c, 249 + i * 18, 80, 3, 5, '#96a28d'); }
+    for (let i = 0; i < 15; i++) rect(c, 246 + (i * 37) % 145, 50 + ((t * .025 + i * 13) % 44), 1, 7, '#98b1a2');
+    rect(c, 314, 48, 6, 54, '#adc1ad'); rect(c, 244, 73, 148, 3, '#8fa89c');
+    rect(c, 234, 100, 168, 7, '#a9b4a0');
+    rect(c, 228, 41, 15, 66, '#526e70'); rect(c, 393, 41, 16, 66, '#456669');
+    for (let x of [230, 236, 396, 402]) rect(c, x, 43, 2, 60, '#70918b');
+    // Soft stepped daylight, keeping the palette pixel based.
+    c.globalAlpha = .08; for (let i = 0; i < 6; i++) rect(c, 239 - i * 5, 111 + i * 25, 166 + i * 12, 25, '#b5cdba'); c.globalAlpha = 1;
+    bed(c, 75, 125); bed(c, 491, 125, true);
+    cabinet(c, 163, 105);
+    desk(c, 86, 289, 125); desk(c, 428, 290, 125);
+    // Original desk chair, visible whether occupied or not.
+    rect(c, 221, 277, 24, 6, '#8a7d61'); rect(c, 221, 283, 3, 21, '#5b6758');
+    rect(c, 242, 283, 3, 21, '#5b6758'); rect(c, 221, 299, 24, 7, '#8a7d61');
+    rect(c, 223, 305, 3, 9, '#46564f'); rect(c, 240, 305, 3, 9, '#46564f');
+    plant(c, 268, 106); bottle(c, 369, 91);
+    // Wall poster, timetable and shelf.
+    rect(c, 104, 65, 49, 35, '#a7ad92'); rect(c, 109, 69, 39, 13, '#557b76');
+    line(c, 111, 87, 31, '#6c7969'); line(c, 111, 92, 24, '#768470');
+    rect(c, 449, 69, 47, 30, '#a6a58a'); for (let i = 0; i < 4; i++) line(c, 454, 75 + i * 5, 30 - i * 3, '#7c8973');
+    rect(c, 508, 90, 53, 5, '#907b5d');
+    for (let i = 0; i < 6; i++) rect(c, 512 + i * 6, 74 - i % 2 * 3, 5, 16 + i % 2 * 3, ['#769082', '#ae936e', '#8c6e62'][i % 3]);
+    // Door, shoes and debris.
+    rect(c, 283, 332, 74, 29, '#1a2b2e'); rect(c, 288, 335, 64, 21, '#6d6653');
+    for (let i = 0; i < 4; i++) rect(c, 290 + i * 16, 336, 2, 19, '#857a5f');
+    if (s.fortified) { rect(c, 279, 325, 83, 6, '#b39d70'); rect(c, 279, 335, 83, 5, '#806b4e'); rect(c, 291, 321, 5, 24, '#5b4b3a'); rect(c, 346, 321, 5, 24, '#5b4b3a'); }
+    rect(c, 250, 322, 13, 7, '#838c7b'); rect(c, 266, 324, 10, 7, '#6d796e');
+    rect(c, 232, 259, 12, 8, '#b0b09a'); line(c, 234, 262, 7, '#7f8c7d');
+    rect(c, 389, 270, 9, 13, '#a59272'); rect(c, 387, 272, 12, 2, '#c0b795');
+    // Red emergency light, backpack and transistor radio.
+    rect(c, 63, 75, 14, 20, '#263b3e'); rect(c, 67, 80, 6, 9, Math.sin(t / 1000) > 0 ? '#bc8265' : '#856653');
+    rect(c, 445, 276, 18, 13, '#2a3e40'); rect(c, 448, 279, 9, 7, '#718e78'); rect(c, 458, 272, 2, 10, '#abb4a1');
+    rect(c, 461, 249, 23, 28, '#787a52'); rect(c, 465, 245, 15, 7, '#4a5e50'); rect(c, 464, 258, 18, 12, '#92966b');
+    sprite(c, 527, 184, 'student', 0, 'down', false, null, .8);
+    text(c, '404', 305, 381, '#6b827e', 12);
+  }
+  function corridor(c, s, t) {
+    rect(c, 0, 0, 640, 400, '#142128');
+    floor(c, 38, 151, 568, 160, true);
+    rect(c, 28, 72, 588, 82, '#3e5052'); rect(c, 28, 72, 588, 5, '#6b7770');
+    rect(c, 28, 140, 588, 14, '#2a3e43'); rect(c, 28, 309, 588, 17, '#26383e'); rect(c, 28, 309, 588, 4, '#68746a');
+    for (const x of [85, 273, 463]) {
+      rect(c, x - 6, 80, 73, 74, '#213237'); rect(c, x, 85, 60, 66, '#746f5d');
+      rect(c, x + 4, 89, 51, 57, '#807965'); line(c, x + 6, 118, 46, '#615d50');
+      rect(c, x + 47, 122, 5, 3, '#d0c7a5'); rect(c, x + 15, 94, 29, 13, '#283e41');
+      text(c, x === 85 ? '404' : x === 273 ? (s.room || '403') : s.room === '402' ? '403' : '402', x + 20, 104, '#c6c9ae', 9);
+      if (x === 273 && s.looted) { rect(c, x, 85, 44, 66, '#1b2b31'); rect(c, x + 38, 87, 14, 62, '#6c6754'); }
+    }
+    rect(c, 39, 214, 548, 3, '#60685c'); rect(c, 39, 217, 548, 1, '#25383d');
+    // Fallen lockers and spilled papers.
+    rect(c, 384, 264, 99, 39, '#22373b'); rect(c, 385, 256, 90, 39, '#5c6f68'); rect(c, 389, 258, 83, 5, '#8a9784');
+    for (let i = 0; i < 5; i++) rect(c, 394 + i * 15, 267, 9, 2, '#354e4b');
+    rect(c, 337, 285, 12, 8, '#a1aa91'); rect(c, 324, 271, 15, 10, '#778d7f');
+    bottle(c, 240, 284);
+    // Stairwell at the right, with silhouettes kept distant.
+    rect(c, 563, 156, 43, 154, '#17282e'); for (let i = 0; i < 7; i++) rect(c, 567, 163 + i * 20, 36, 3, '#3e5255');
+    rect(c, 561, 156, 3, 155, '#6e7d74');
+    rect(c, 503, 79, 44, 17, '#355c4d'); text(c, 'EXIT', 509, 91, '#9dc49c');
+    rect(c, 207, 85, 28, 40, '#9c9b80'); text(c, '!', 217, 108, '#795b47', 18);
+    rect(c, 364, 90, 7, 16, '#b87356');
+    c.globalAlpha = .04 + Math.sin(t / 800) * .015; rect(c, 350, 130, 40, 172, '#ffc69a'); c.globalAlpha = 1;
+    if (s.encounter) sprite(c, 403, 219, 'fierce', 0, 'left', false, null);
+    text(c, '4F / WEST WING', 42, 350, '#69817b', 10);
+  }
+  const spots = {
+    dorm: [
+      { id: 'cabinet', name: '储物柜', x: 196, y: 127, tx: 240, ty: 210 },
+      { id: 'window', name: '窗边', x: 316, y: 104, tx: 320, ty: 155 },
+      { id: 'roommate', name: '室友 · 林默', x: 531, y: 155, tx: 465, ty: 201 },
+      { id: 'bed', name: '床铺', x: 109, y: 246, tx: 168, ty: 240 },
+      { id: 'chair', name: '书桌旁的椅子', x: 235, y: 325, tx: 233, ty: 295 },
+      { id: 'workbench', name: '工具桌', x: 155, y: 290, tx: 225, ty: 281 },
+      { id: 'door', name: '房门', x: 320, y: 345, tx: 319, ty: 308 },
+      { id: 'radio', name: '对讲机', x: 458, y: 288, tx: 413, ty: 271 }
+    ],
+    corridor: [
+      { id: 'door', name: '返回 404', x: 115, y: 122, tx: 115, ty: 202 },
+      { id: 'room', name: '搜索相邻房间', x: 304, y: 121, tx: 305, ty: 201 },
+      { id: 'stairs', name: '楼梯间 · 危险', x: 570, y: 195, tx: 542, ty: 239 }
+    ]
+  };
+  function lyingSprite(c, s, t) {
+    const x = 109, breath = Math.sin(t / 950) > .2 ? 1 : 0;
+    rect(c, x - 15, 133, 32, 20, '#d1cdb0');
+    rect(c, x - 10, 137, 20, 17, '#26363a'); rect(c, x - 8, 142, 17, 13, '#d9b491');
+    line(c, x - 5, 148, 4, '#5e5345'); line(c, x + 3, 148, 4, '#5e5345');
+    if (s.look === 'student') { rect(c, 139, 139, 5, 3, '#7d9882'); rect(c, 145, 139, 5, 3, '#7d9882'); }
+    rect(c, x - 11, 155 + breath, 23, 24, s.look === 'student' ? '#829677' : '#94765d');
+    rect(c, x - 14, 163 + breath, 5, 16, '#c99f7e'); rect(c, x + 10, 163 + breath, 5, 16, '#c99f7e');
+    rect(c, x - 26, 178 + breath, 54, 43, '#638688'); line(c, x - 26, 178 + breath, 54, '#91a79d');
+    for (let y = 188; y < 219; y += 10) line(c, x - 23, y, 48, '#759694');
+    text(c, '·  ·  ·', 121, 130 - Math.round(Math.sin(t / 1000) * 2), '#c5d7b3', 10);
+    if (s.equipped) rect(c, 150, 178, 3, s.weapon === 'pipe' ? 32 : 14, '#a1b5a9');
+  }
+  function seatedSprite(c, s, t) {
+    c.save(); c.beginPath(); c.rect(216, 252, 36, 38); c.clip();
+    sprite(c, 233, 303, s.look, 0, 'down', s.hp < 75, null); c.restore();
+    rect(c, 225, 289, 8, 13, '#304958'); rect(c, 236, 289, 8, 13, '#3e5661');
+    rect(c, 224, 301, 10, 4, '#bac4b2'); rect(c, 236, 301, 10, 4, '#bac4b2');
+    const page = Math.sin(t / 1400) > 0 ? 1 : 0;
+    rect(c, 221, 283, 25, 10, '#b6b89a'); line(c, 233, 283, 1, '#637a68');
+    line(c, 224, 286 + page, 7, '#7c8a73'); line(c, 236, 286, 7, '#7c8a73');
+  }
+  const poseTargets = { lying: { x: 168, y: 240 }, sitting: { x: 233, y: 295 }, window: { x: 320, y: 155 } };
+  class Scene {
+    constructor(canvas, getState) {
+      this.canvas = canvas; this.ctx = canvas.getContext('2d'); this.state = getState;
+      this.actor = { x: 320, y: 247, dir: 'down', moving: false }; this.path = []; this.keys = {};
+      this.scene = 'dorm'; this.flash = 0; this.lastTime = 0;
+      this.pose = 'standing'; this.lastPosture = 'standing'; this.pendingPose = null;
+      this.raf = requestAnimationFrame(t => this.frame(t));
+    }
+    passable(x, y) {
+      if (this.scene === 'corridor') return x > 48 && x < 557 && y > 174 && y < 302 && !(x > 378 && x < 492 && y > 252);
+      return x > 65 && x < 575 && y > 137 && y < 335 && !(
+        (x < 154 && y < 245) || (x > 481 && y < 247) || (x > 154 && x < 232 && y < 201) ||
+        (x < 216 && y > 282) || (x > 422 && y > 282));
+    }
+    go(x, y) {
+      // A small grid path keeps the student from walking through furniture.
+      const step = 8, start = [Math.round(this.actor.x / step), Math.round(this.actor.y / step)], end = [Math.round(x / step), Math.round(y / step)];
+      const q = [start], seen = new Map([[start.join(','), null]]); let found = null;
+      for (let i = 0; i < q.length && i < 4000; i++) {
+        const p = q[i];
+        if (Math.abs(p[0] - end[0]) + Math.abs(p[1] - end[1]) <= 1) { found = p; break; }
+        for (const d of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = [p[0] + d[0], p[1] + d[1]], k = n.join(','); if (!seen.has(k) && this.passable(n[0] * step, n[1] * step)) { seen.set(k, p); q.push(n); } }
+      }
+      this.path = [];
+      while (found && seen.get(found.join(','))) { this.path.unshift({ x: found[0] * step, y: found[1] * step }); found = seen.get(found.join(',')); }
+    }
+    frame(t) {
+      const s = this.state(), c = this.ctx, dt = Math.min(40, t - (this.lastTime || t)); this.lastTime = t;
+      if (s.location !== this.scene) { this.scene = s.location; this.actor.x = this.scene === 'dorm' ? 320 : 115; this.actor.y = this.scene === 'dorm' ? 280 : 220; this.path = []; this.pose = 'standing'; this.lastPosture = 'standing'; this.pendingPose = null; }
+      if (s.posture !== this.lastPosture) {
+        this.lastPosture = s.posture; this.pose = 'standing'; this.pendingPose = null;
+        if (this.scene === 'dorm' && poseTargets[s.posture]) { const p = poseTargets[s.posture]; this.go(p.x, p.y); this.pendingPose = s.posture; }
+      }
+      const a = this.actor; let dx = 0, dy = 0;
+      if (!s.dead && (this.pose === 'standing' || this.pendingPose)) {
+        dx = s.posture === 'standing' ? (this.keys.d || this.keys.ArrowRight ? 1 : 0) - (this.keys.a || this.keys.ArrowLeft ? 1 : 0) : 0;
+        dy = s.posture === 'standing' ? (this.keys.s || this.keys.ArrowDown ? 1 : 0) - (this.keys.w || this.keys.ArrowUp ? 1 : 0) : 0;
+        if (dx || dy) this.path = [];
+        else if (this.path.length) { const target = this.path[0]; const distance = Math.hypot(target.x - a.x, target.y - a.y); if (distance < 3) { a.x = target.x; a.y = target.y; this.path.shift(); } else { dx = (target.x - a.x) / distance; dy = (target.y - a.y) / distance; } }
+        const len = Math.hypot(dx, dy) || 1, speed = dt * .13;
+        if (this.passable(a.x + dx / len * speed, a.y)) a.x += dx / len * speed;
+        if (this.passable(a.x, a.y + dy / len * speed)) a.y += dy / len * speed;
+        if (dx) a.dir = dx > 0 ? 'right' : 'left'; else if (dy) a.dir = dy > 0 ? 'down' : 'up';
+      }
+      if (this.pendingPose && this.path.length === 0) { this.pose = this.pendingPose; this.pendingPose = null; }
+      this.canvas.dataset.pose = this.pendingPose ? 'walking' : this.pose;
+      a.moving = Boolean(dx || dy);
+      c.imageSmoothingEnabled = false;
+      if (this.scene === 'dorm') dorm(c, s, t); else corridor(c, s, t);
+      if (this.pose === 'lying') lyingSprite(c, s, t);
+      else if (this.pose === 'sitting') seatedSprite(c, s, t);
+      else sprite(c, a.x, a.y, s.look, a.moving ? Math.floor(t / 130) % 4 : 0, this.pose === 'window' ? 'up' : a.dir, s.hp < 75, this.pose === 'window' ? null : s.equipped ? s.weapon : null);
+      if (this.path.length) { const p = this.path[this.path.length - 1]; rect(c, p.x - 4, p.y, 9, 1, '#a8bb8b'); rect(c, p.x, p.y - 4, 1, 9, '#a8bb8b'); }
+      if (this.flash > t) { c.globalAlpha = .14 * ((this.flash - t) / 450); rect(c, 0, 0, 640, 400, '#cc6752'); c.globalAlpha = 1; }
+      // Vignette and an original low-frequency dust pattern.
+      const v = c.createRadialGradient(320, 200, 100, 320, 200, 370); v.addColorStop(0, 'transparent'); v.addColorStop(1, '#07171a99'); c.fillStyle = v; c.fillRect(0, 0, 640, 400);
+      for (let i = 0; i < 12; i++) { c.globalAlpha = .13; rect(c, 80 + (i * 47 + t * .005) % 470, 140 + (i * 23 + t * .003) % 170, 1, 1, '#e5e3c1'); } c.globalAlpha = 1;
+      this.raf = requestAnimationFrame(n => this.frame(n));
+    }
+  }
+  window.DormArt = { Scene, sprite, dorm, spots };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const E = window.DormEngine, A = window.DormArt, $ = id => document.getElementById(id);
+  const KEY = 'ember-dorm-save-v1';
+  const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let saved = null;
+  try { saved = E.hydrate(localStorage.getItem(KEY)); } catch (_) {}
+  let state = saved || E.create(), context = 'surroundings', choice = { look: 'student', traits: ['calm', 'helpful'], weapon: 'pipe' };
+  let muted = true, labels = true, started = false, audioContext, toastTimer, modalRestore;
+  const scene = new A.Scene($('scene'), () => state);
+  const contextNames = { surroundings: '房间里的日常', all: '所有交互', cabinet: '储物柜', workbench: '工具桌', window: '窗边的雨', roommate: '室友林默', bed: '自己的床', chair: '书桌旁的椅子', door: '房门', radio: '校园频道', room: '相邻房间', stairs: '楼梯间', pause: '待一会儿' };
+  const poseNames = { standing: '站在房间里', lying: '躺在床上', sitting: '坐在椅子上', window: '靠在窗边' };
+  const iconPaths = { food: '<path d="M4 7h16v13H4zM6 7V4h12v3M8 11h8M8 15h5"/>', water: '<path d="M8 3h8v4l2 3v11H6V10l2-3zM7 14h10M9 3V1h6v2"/>', scrap: '<path d="M9 3h6l1 4 4 2v6l-4 2-1 4H9l-1-4-4-2V9l4-2z"/><path d="M9 9h6v6H9z"/>', medicine: '<path d="M8 2h8v6h6v8h-6v6H8v-6H2V8h6z"/>' };
+  function icon(type) { return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${iconPaths[type]}</svg>`; }
+  function clock(value) { return `${String(Math.floor(value)).padStart(2, '0')}:${value % 1 ? '30' : '00'}`; }
+  function toast(message) { $('toast').textContent = message; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), 3200); }
+  function sound(kind = 'click') {
+    if (muted) return;
+    try {
+      audioContext ||= new (window.AudioContext || window.webkitAudioContext)(); audioContext.resume();
+      const osc = audioContext.createOscillator(), gain = audioContext.createGain(), now = audioContext.currentTime;
+      const f = kind === 'hurt' ? 95 : kind === 'good' ? 380 : 210;
+      osc.type = kind === 'hurt' ? 'sawtooth' : 'triangle'; osc.frequency.setValueAtTime(f, now); osc.frequency.exponentialRampToValueAtTime(f * (kind === 'good' ? 1.6 : .55), now + .14);
+      gain.gain.setValueAtTime(.045, now); gain.gain.exponentialRampToValueAtTime(.001, now + .18);
+      osc.connect(gain); gain.connect(audioContext.destination); osc.start(); osc.stop(now + .2);
+    } catch (_) { muted = true; $('soundBtn').textContent = '音效不可用'; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); saved = state; $('saveStatus').textContent = `已自动保存 · 第 ${state.day} 天 ${clock(state.hour)}`; }
+    catch (_) { $('saveStatus').textContent = '浏览器不允许存档；本次仍可完整试玩'; }
+  }
+  function stat(label, value, extra = '') { return `<div class="stat ${extra} ${value < 30 ? 'low' : ''}"><div class="stat-top"><span>${label}</span><strong>${value} <span style="color:#75897d">/ 100</span></strong></div><div class="bar"><i style="width:${value}%"></i></div></div>`; }
+  
+  function render() {
+    $('identity').innerHTML = `<h2>${esc(state.name)}</h2><p>${state.look === 'student' ? '学生气' : '看起来凶'} / ${state.dead ? '生存结束' : '幸存学生'}</p>${state.traits.map(t => `<span class="trait-tag">${E.TRAITS[t]}</span>`).join('')}`;
+    const pc = $('portrait').getContext('2d'); pc.clearRect(0, 0, 96, 100); pc.fillStyle = '#253835'; pc.fillRect(0, 0, 96, 100); A.sprite(pc, 47, 100, state.look, 0, 'down', state.hp < 75, null, 2);
+    $('vitals').innerHTML = stat('健康', state.hp) + stat('体力', state.energy, 'energy');
+    $('supplies').innerHTML = [['food', '食物'], ['water', '饮水'], ['scrap', '零件'], ['medicine', '绷带']].map(([key, label]) => `<div class="supply-item">${icon(key)}<strong>${state.counted ? state[key] : '?'}</strong><span>${label}</span></div>`).join('');
+    $('supplyHint').textContent = state.counted ? `食物 ${state.food} 天 / 饮水 ${state.water} 天 · 每晚各消耗 1` : '尚未清点 · 去储物柜看看';
+    $('equipment').innerHTML = `<span aria-hidden="true">${state.weapon === 'pipe' ? '╱' : '◢'}</span><div><strong>${state.equipped ? state.weapon === 'pipe' ? '床架钢管' : '缠柄利器' : '还没有拿起工具'}</strong><p>${state.equipped ? `耐久 ${state.durability}/100 · ${state.durability === 0 ? '已损坏' : state.weapon === 'pipe' ? '破门 / 高噪音' : '切割 / 低噪音'}` : '选择不等于装备，去工具桌拿取'}</p><div class="bar"><i style="width:${state.equipped ? state.durability : 0}%"></i></div></div>`;
+    $('presentStatus').innerHTML = `<strong>${state.location === 'corridor' ? '站在走廊里' : poseNames[state.posture]}</strong><p>${state.posture === 'lying' ? '被窝有些潮，身体慢慢暖起来。' : state.posture === 'sitting' ? '旧椅子、摊开的书，和窗外的雨。' : state.posture === 'window' ? '雨滴顺着玻璃往下滑。' : '想做什么，由你决定。'}</p>`;
+    $('day').textContent = `DAY ${String(state.day).padStart(2, '0')}`; $('clock').textContent = clock(state.hour);
+    $('chapterText').textContent = state.dead ? '生存记录 / 未能归来' : '四号楼 / 自由生存';
+    $('locationLabel').textContent = state.location === 'dorm' ? '四号楼 · 404 宿舍' : '四号楼 · 西侧走廊';
+    $('sceneCaption').textContent = state.location === 'dorm' ? state.fortified ? '门挡还在，你可以稍微松一口气。' : '熟悉的房间，陌生的早晨。' : state.encounter ? '有人挡住了回家的路。' : '脚步放轻。每一次响动，都有人在听。';
+    $('sceneStatus').textContent = state.location === 'dorm' ? poseNames[state.posture] : `噪音 ${state.noise} / 100`;
+    $('sceneStatus').className = `scene-status ${state.noise >= 45 ? 'danger' : ''}`;
+    $('hotspots').innerHTML = A.spots[state.location].map(p => `<button class="hotspot ${context === p.id ? 'active' : ''} ${p.id === 'stairs' ? 'danger' : ''}" style="left:${p.x / 6.4}%;top:${p.y / 4}%" data-spot="${p.id}" aria-label="${p.name}">${p.name}</button>`).join('');
+    $('doorVisual').className = `door-visual ${state.fortified ? 'fortified' : ''} ${state.door < 30 ? 'damaged' : ''}`;
+    $('baseStats').innerHTML = `<div class="base-line"><span>门防</span><strong class="${state.door > 35 ? 'green' : ''}">${state.door} / 100</strong></div><div class="bar"><i style="width:${state.door}%;background:${state.door < 30 ? 'var(--red)' : 'var(--green)'}"></i></div><div class="base-line"><span>房门状态</span><strong>${state.fortified ? '已加固' : '尚未加固'}</strong></div><div class="base-line"><span>协助 / 情报</span><strong>${state.support} / ${state.info}</strong></div>${state.location === 'corridor' ? `<div class="base-line"><span>随身战利品</span><strong>${Object.values(state.bag).reduce((a, b) => a + b, 0)} 件</strong></div>` : ''}`;
+
+    $('routePanel').innerHTML = `<h2><span>${state.route ? E.ROUTES[state.route] : '其他幸存者'}</span><small>PEOPLE</small></h2><p>${state.route ? state.route === 'solo' ? '物资和责任都留在自己手里。' : state.route === 'students' ? '学生们共享值守，也有自己的配额与分歧。' : '保安守在西门，轮班和补给都是这里的规矩。' : state.contacted ? '频道里留下了联系方式。可以回应，也可以继续过自己的日子。' : '对讲机偶尔传出电流声，还没有调到清楚的频道。'}</p>${state.contacted ? '<button data-ui="routes">联系 / 查看关系</button>' : ''}<button data-ui="summary">翻看生存记录</button>`;
+
+    $('journal').innerHTML = state.log.slice(0, 16).map(l => `<article class="entry ${esc(l.kind || '')}"><time>DAY ${String(l.day).padStart(2, '0')} / ${clock(l.hour)}</time><p>${esc(l.text)}</p></article>`).join('');
+    $('narrative').textContent = state.notice;
+    renderActions();
+  }
+  function renderActions() {
+    const spots = A.spots[state.location];
+    $('contextTabs').innerHTML = spots.map(p => `<button data-spot="${p.id}" aria-pressed="${context === p.id}">${p.name}</button>`).join('') + `<button data-spot="pause" aria-pressed="${context === 'pause'}">待一会儿</button>`;
+    const list = state.encounter ? E.actions(state) : ['surroundings', 'pause'].includes(context) ? E.actions(state).filter(a => ['wait', 'standUp'].includes(a.id)) : E.actions(state, context);
+    $('eventTitle').textContent = state.dead ? '你没能等到下一个早晨' : state.encounter ? '归途上的陌生人' : contextNames[context] || '身边的东西';
+    $('eventEyebrow').textContent = state.dead ? '生存结束' : state.encounter ? '遭遇' : '自由交互';
+    $('allActions').textContent = context === 'all' ? '看看周围' : '全部交互';
+    $('contextNote').textContent = state.location === 'corridor' ? `背包：${state.bag.food} 食物 / ${state.bag.water} 水 / ${state.bag.scrap} 零件 / ${state.bag.medicine} 绷带${state.looted && !Object.values(state.bag).some(n => n > 0) ? ' · 房间已经搜过，物资不会刷新' : ''}` : state.posture === 'lying' ? '正在床上躺着。可以继续等，也可以起床；移动键会让你先起身。' : state.posture === 'sitting' ? '正在椅子上坐着。可以翻书、等待，或随时起身。' : context === 'surroundings' ? '点击场景中的物件，或选择上方位置，看看那里能做什么。' : '时间只在选择耗时的行动或等待时推进。';
+    $('actions').innerHTML = state.dead ? '<button class="primary" data-ui="new">重新开始</button><button data-ui="summary">翻看生存记录</button>' : list.length ? list.map((a, i) => `<button class="action shortcut ${a.danger ? 'danger' : ''}" data-action="${a.id}" data-testid="action-${a.id}" data-key="${i < 9 ? i + 1 : ''}" ${a.disabled ? 'disabled' : ''}>${a.trait ? `<span class="tag">${a.trait}</span>` : ''}<span class="action-title">${a.label}</span><span class="action-meta">${a.detail}</span>${a.disabled ? `<span class="disabled-text">${a.disabled}</span>` : ''}</button>`).join('') : '<p class="footnote">这里暂时很安静。你可以留在这里，也可以看看别的地方。</p>';
+  }
+  function selectSpot(id) {
+    const poseGroup = { lying: 'bed', sitting: 'chair', window: 'window' }[state.posture];
+    if (poseGroup && id !== poseGroup && id !== 'pause' && !state.dead) {
+      const result = E.apply(state, 'standUp'); if (result.ok) { state = result.state; save(); }
+    }
+    context = id;
+    const p = A.spots[state.location].find(p => p.id === id);
+    if (p && state.posture === 'standing') scene.go(p.tx, p.ty);
+    render(); sound();
+  }
+  function openModal(eyebrow, content, buttons = []) {
+    modalRestore = document.activeElement;
+    $('modalEyebrow').textContent = eyebrow; $('modalContent').innerHTML = content; $('modalActions').replaceChildren();
+    for (const b of buttons) { const node = document.createElement('button'); node.textContent = b.label; node.className = b.primary ? 'primary' : ''; node.onclick = () => { closeModal(); b.run?.(); }; $('modalActions').append(node); }
+    scene.keys = {};
+    if (!$('modal').open) $('modal').showModal();
+  }
+  function closeModal() { $('modal').close(); if (modalRestore?.isConnected) modalRestore.focus(); }
+  $('closeModal').onclick = closeModal;
+  function act(id, confirmed = false) {
+    if (id === 'routes') { showRoutes(); return; }
+    const a = E.actions(state).find(x => x.id === id);
+    if (!a || a.disabled) { toast(a?.disabled || '现在无法这样做'); return; }
+    if (a.danger && !confirmed) {
+      let warning = a.detail;
+      if (id === 'sleep') warning = `${a.detail}。当前门防 ${state.door}，食物 ${state.food}，水 ${state.water}。${state.hour >= 8 ? '这一觉会跨过午夜。' : ''}`;
+      if (id === 'depart' && !state.equipped) warning = '你还没有拿到工具。空手出门会直接结束这次生存。先去工具桌拿取。';
+      openModal('做决定之前', `<h2 id="modalTitle">${a.label}</h2><p class="warning">${esc(warning)}</p><p>世界只在你选择行动时推进。你可以停下来，再想一想。</p>`, [{ label: '再准备一下' }, { label: id === 'sleep' ? '安排守夜' : '承担风险，继续', primary: true, run: () => act(id, true) }]); return;
+    }
+    const before = state, result = E.apply(state, id);
+    if (!result.ok) { toast(result.reason); return; }
+    state = result.state;
+    if (id === 'standUp') scene.path = [];
+    if (before.hp > state.hp) { scene.flash = performance.now() + 450; sound('hurt'); } else sound('good');
+    if (before.location !== state.location) context = state.location === 'corridor' ? 'room' : 'surroundings';
+    else if (state.posture === 'standing') { const p = A.spots[state.location].find(p => p.id === a.group); if (p) scene.go(p.tx, p.ty); }
+    if (['lieDown', 'sleep'].includes(id)) context = 'bed';
+    if (['sitDown', 'readBook'].includes(id)) context = 'chair';
+    if (id === 'watchRain') context = 'window';
+    save(); render();
+    if (state.dead) showSummary();
+  }
+  function showRoutes() {
+    if (!state.contacted || state.location !== 'dorm') { toast('在宿舍的校园频道里，可以听到联系方式'); return; }
+    const descriptions = {
+      solo: '自己做主，物资全部留下。独自值守会消耗门防和体力。',
+      students: `学生组成的松散互助网络。每日配额：1 食物。${state.look === 'student' ? '你的学生气让对方更容易信任你。' : '你的凶相让对方提高了入伙要求。'}`,
+      security: '几名留下来的校园保安。每日配额：1 水 + 1 零件，还要轮班值守。'
+    };
+    openModal('幸存者 / 来往与约定', `<h2 id="modalTitle">一个人，还是一群人</h2><p>电流声的另一头，也有人守着自己的房间。你可以和他们来往，也可以暂时不作回应。</p><div class="route-cards">${Object.entries(E.ROUTES).map(([key, name]) => {
+      const fee = E.entryCost(state, key), exit = state.route && state.route !== 'solo' && state.route !== key ? 1 : 0;
+      const enough = state.food >= fee.food + exit && state.water >= fee.water && state.scrap >= fee.scrap;
+      return `<article class="route-card ${state.route === key ? 'current' : ''}"><div><h3>${name}</h3><p>${descriptions[key]}</p><p class="route-cost">${key === 'solo' ? '无需入伙配额' : `入伙：${fee.food} 食物 / ${fee.water} 水 / ${fee.scrap} 零件`}${exit ? '；退出旧组织另扣 1 食物、10 门防，留下追讨记录' : ''}${state.route && key !== 'solo' && state.route !== key ? '；晚加入需过观察期' : ''}</p></div><button data-route="${key}" ${state.route === key || !enough ? 'disabled' : ''}>${state.route === key ? '当前路线' : !enough ? '物资不足' : '选择这条路'}</button></article>`;
+    }).join('')}</div>${state.debt ? `<p class="warning">追讨记录：${state.debt} 次。离开过的组织不会轻易忘记你。</p>` : ''}`, [{ label: '先回去准备' }]);
+  }
+  function showSummary() {
+    openModal('生存记录', `<h2 id="modalTitle">${state.dead ? '灯还亮着，你没有回来。' : '这些日子，留下了什么。'}</h2><p>${esc(state.notice)}</p><div class="summary-stats"><div><strong>${state.nights}</strong><span>过去的夜晚</span></div><div><strong>${state.trips}</strong><span>走出房门</span></div><div><strong>${state.hp}</strong><span>剩余健康</span></div></div><p>目前与幸存者的关系：${E.ROUTES[state.route] || '尚未作出约定'}。</p><p>${state.dead ? '手记停在这里。你可以看看现场，也可以开始另一个人的故事。' : '这只是你留下的记录。下一段时间怎么过，仍由你决定。'}</p>`, state.dead ? [{ label: '查看现场' }, { label: '重新开始', primary: true, run: showCreation }] : [{ label: '合上手记', primary: true }]);
+  }
+  function showCreation() {
+    $('game').inert = true; $('continueBtn').hidden = !saved; scene.keys = {};
+    if (!$('creation').open) $('creation').showModal();
+    $('creation').focus({ preventScroll: true }); $('creation').scrollTop = 0; drawSplash();
+  }
+  function drawSplash() {
+    const c = $('splash').getContext('2d'); c.imageSmoothingEnabled = false;
+    A.dorm(c, { ...state, fortified: false }, 2000); A.sprite(c, 320, 245, choice.look, 0, 'down', false, choice.weapon, 1.2);
+  }
+  function updateChoices() {
+    for (const b of document.querySelectorAll('[data-look]')) { const on = b.dataset.look === choice.look; b.classList.toggle('selected', on); b.setAttribute('aria-pressed', on); }
+    for (const b of document.querySelectorAll('[data-trait]')) { const on = choice.traits.includes(b.dataset.trait); b.classList.toggle('selected', on); b.setAttribute('aria-pressed', on); }
+    for (const b of document.querySelectorAll('[data-weapon]')) { const on = b.dataset.weapon === choice.weapon; b.classList.toggle('selected', on); b.setAttribute('aria-pressed', on); }
+    $('traitCount').textContent = `选 2 项 · 已选 ${choice.traits.length} / 2`;
+    $('startBtn').disabled = choice.traits.length !== 2;
+    $('creationMessage').textContent = choice.traits.length === 2 ? `${choice.traits.map(t => E.TRAITS[t]).join(' + ')}：你的性格会打开不同的行动选项。` : '再选一个性格标签。要替换时，先取消一个已选标签。';
+    drawSplash();
+  }
+  $('creatorForm').addEventListener('submit', event => {
+    event.preventDefault(); if (choice.traits.length !== 2) return;
+    state = E.create({ ...choice, name: $('nameInput').value }); context = 'surroundings'; started = true;
+    scene.actor = { x: 320, y: 247, dir: 'down' }; scene.path = []; scene.keys = {};
+    $('creation').close(); $('game').inert = false; save(); render(); sound('good'); $('scene').focus();
+  });
+  $('continueBtn').onclick = () => { if (!saved) return; state = saved; context = { lying: 'bed', sitting: 'chair', window: 'window' }[state.posture] || 'surroundings'; started = true; $('creation').close(); $('game').inert = false; render(); $('saveStatus').textContent = `已恢复存档 · 第 ${state.day} 天 ${clock(state.hour)}`; };
+  $('creation').addEventListener('cancel', event => { event.preventDefault(); if (started) { $('creation').close(); $('game').inert = false; } });
+  $('allActions').onclick = () => { context = context === 'all' ? 'surroundings' : 'all'; render(); };
+  $('labelsBtn').onclick = () => { labels = !labels; $('hotspots').classList.toggle('off', !labels); $('labelsBtn').textContent = `标记：${labels ? '开' : '关'}`; $('labelsBtn').setAttribute('aria-pressed', labels); };
+  $('soundBtn').onclick = () => { muted = !muted; $('soundBtn').textContent = `音效：${muted ? '关' : '开'}`; $('soundBtn').setAttribute('aria-pressed', !muted); sound(); };
+  $('newBtn').onclick = () => { if (!started) return; openModal('重新开始', '<h2 id="modalTitle">写一份新的生存记录？</h2><p>开始新的角色后，会覆盖当前浏览器里的存档。进入创建界面后，仍可选择继续旧记录。</p>', [{ label: '留在这里' }, { label: '创建新角色', primary: true, run: showCreation }]); };
+
+  $('helpBtn').onclick = () => openModal('操作说明', '<h2 id="modalTitle">怎么度过今天，由你决定。</h2><ul><li>点击床、椅子、窗边等物件，再选择交互。WASD / 方向键移动，E 与最近物件交互，数字键选择当前动作。</li><li>上床后会一直躺着；可以等半小时或睡到早上八点。椅子可以坐下看书，窗边可以看雨，室友可以聊天。</li><li>点击其他物件或按移动键，会先起身。没有任务清单、指定顺序或自动通关弹窗。</li><li>时间只随耗时行动前进。跨过午夜会消耗食物、饮水，并结算门外冲击；等待也会让世界继续。</li><li>随时可以出门，危险会保留。相邻两间屋子的补给有限，搜过不会刷新；出门次数不受限制。</li><li>收听校园频道后可以自由联系组织，也可以一直独自生活。</li></ul><p>进度与躺卧、坐姿都会自动保存，旧版存档也可以继续。</p>', [{ label: '回到房间', primary: true }]);
+
+  $('aboutBtn').onclick = () => openModal('关于 / 原创试玩', '<h2 id="modalTitle">余烬宿舍</h2><p>一个关于据点、补给和人与人之间选择的校园末日原型。代码、角色和室内像素场景为本项目原创，使用浏览器 Canvas 绘制。</p><p>玩法与架构参考 <a href="https://github.com/CleverRaven/Cataclysm-DDA" target="_blank" rel="noopener noreferrer">Cataclysm: Dark Days Ahead</a> 的行动耗时、工具差异和声音吸引威胁的设计。没有复制其源码或图块。</p><p>制作范围：宿舍日常交互、持续的时间与补给、本层走廊和两间相邻房间，以及自由选择的幸存者关系。</p>', [{ label: '回到宿舍', primary: true }]);
+  document.addEventListener('click', event => {
+    const button = event.target.closest('button'); if (!button) return;
+    if (button.dataset.look) { choice.look = button.dataset.look; updateChoices(); sound(); }
+    if (button.dataset.weapon) { choice.weapon = button.dataset.weapon; updateChoices(); sound(); }
+    if (button.dataset.trait) { const t = button.dataset.trait; if (choice.traits.includes(t)) choice.traits = choice.traits.filter(v => v !== t); else if (choice.traits.length < 2) choice.traits.push(t); else { toast('先取消一个已选性格，再选择新标签'); return; } updateChoices(); sound(); }
+    if (button.dataset.spot && !state.dead) selectSpot(button.dataset.spot);
+    if (button.dataset.action) act(button.dataset.action);
+    if (button.dataset.route) {
+      const result = E.apply(state, 'chooseRoute', button.dataset.route);
+      if (!result.ok) toast(result.reason); else { state = result.state; closeModal(); context = 'radio'; save(); render(); sound('good'); }
+    }
+    if (button.dataset.ui === 'routes') showRoutes();
+    if (button.dataset.ui === 'summary') showSummary();
+    if (button.dataset.ui === 'new') showCreation();
+  });
+  document.addEventListener('keydown', event => {
+    if (!started || $('creation').open || $('modal').open || /INPUT|TEXTAREA/.test(event.target.tagName)) return;
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    if (['w', 'a', 's', 'd', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(key)) { event.preventDefault(); if (state.posture !== 'standing' && !state.dead) { const result = E.apply(state, 'standUp'); if (result.ok) { state = result.state; save(); render(); } } scene.keys[key] = true; }
+    if (key === 'e' && !event.repeat && !state.dead) { const p = [...A.spots[state.location]].sort((a, b) => Math.hypot(a.tx - scene.actor.x, a.ty - scene.actor.y) - Math.hypot(b.tx - scene.actor.x, b.ty - scene.actor.y))[0]; selectSpot(p.id); }
+    if (/^[1-9]$/.test(key) && !event.repeat) { const button = $('actions').querySelectorAll('[data-action]')[Number(key) - 1]; if (button && !button.disabled) button.click(); }
+  });
+  document.addEventListener('keyup', event => { delete scene.keys[event.key.length === 1 ? event.key.toLowerCase() : event.key]; });
+  window.addEventListener('blur', () => { scene.keys = {}; });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) scene.keys = {}; });
+  render(); showCreation();
+})();
+
+</script>
+</body>
+</html>
