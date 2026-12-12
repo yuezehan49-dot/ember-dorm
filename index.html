@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a1d">
+  <meta name="description" content="原创像素风末日宿舍生存试玩。在宿舍里自由生活、等待与探索。">
+  <title>余烬宿舍 · 雨还在下</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121f22'/%3E%3Cpath d='M8 27V5h16v22h-4V9h-8v18z' fill='%23c0d38e'/%3E%3Cpath d='M15 20h3v3h-3z' fill='%23c0d38e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><strong>余烬宿舍</strong><small>ROOM 404 · AFTER THE SILENCE</small></div></div>
+    <div class="chapter"><span class="tiny-square"></span><span id="chapterText">四号楼 / 自由生存</span></div>
+    <nav aria-label="游戏菜单"><button id="soundBtn" class="quiet" aria-pressed="false">音效：关</button><button id="helpBtn" class="quiet">玩法</button><button id="newBtn" class="quiet">重新开始</button></nav>
+  </header>
+  <main id="game" class="game-layout" inert>
+    <aside class="left-panel" aria-label="角色与物资">
+      <section class="profile"><canvas id="portrait" width="96" height="100" aria-label="玩家像素肖像"></canvas><div id="identity"></div></section>
+      <p class="character-perk" id="characterPerk"></p><section class="section"><h2><span>身体状况</span><small>VITALS</small></h2><div id="vitals"></div></section>
+      <section class="section"><h2><span>宿舍补给</span><small>SUPPLIES</small></h2><div id="supplies" class="supply-grid"></div><p class="footnote" id="supplyHint">先清点，再做打算。</p><div id="equipment" class="equipment"></div></section>
+      <section class="section present"><h2><span>此刻</span><small>RIGHT NOW</small></h2><div id="presentStatus" aria-live="polite"></div></section>
+    </aside>
+    <section class="center-panel" aria-label="游戏场景与行动">
+      <div class="scene-head"><div><span id="day" class="day">DAY 01</span><span id="clock">08:00</span></div><span id="weather">阴雨 / 电力中断</span></div>
+      <div id="sceneWrap" class="scene-wrap">
+        <canvas id="scene" width="640" height="400" tabindex="0" aria-label="宿舍像素场景。使用 W A S D 或方向键移动，E 与最近的物件交互。也可以点击场景中的标签。"></canvas>
+        <div class="location-tag"><span class="live-light"></span><span id="locationLabel">四号楼 · 404 宿舍</span></div>
+        <div id="hotspots" class="hotspots"></div>
+        <div id="sceneStatus" class="scene-status"></div>
+        <div class="scene-caption"><span id="sceneCaption">熟悉的房间，陌生的早晨。</span><button id="labelsBtn" class="quiet" aria-pressed="true">标记：开</button></div>
+      </div>
+      <div class="scene-controls"><span><kbd>W A S D</kbd> 移动 <kbd>E</kbd> 交互</span><span>点击场景标签，也能行动</span></div>
+      <section id="combatPanel" class="combat-panel" aria-label="感染者状态" aria-live="polite" hidden></section><section class="event-panel" aria-label="当前事件">
+        <div class="event-heading"><div><span class="eyebrow" id="eventEyebrow">眼前的事</span><h1 id="eventTitle">雨还在下</h1></div><button id="allActions" class="quiet small">全部交互</button></div>
+        <p id="narrative" class="narrative" aria-live="polite"></p>
+        <nav id="contextTabs" class="context-tabs" aria-label="选择交互位置"></nav>
+        <div id="contextNote" class="context-note"></div>
+        <div id="actions" class="actions"></div>
+      </section>
+    </section>
+    <aside class="right-panel" aria-label="据点与生存记录">
+      <section class="base-panel section"><h2><span>这一间，还是家</span><small>404</small></h2><div class="door-visual" id="doorVisual"><span></span><span></span><i></i></div><div id="baseStats"></div></section>
+      <section class="section route-panel" id="routePanel"></section>
+      <section class="section journal"><h2><span>生存手记</span><small>FIELD NOTES</small></h2><div id="journal"></div></section>
+    </aside>
+  </main>
+  <footer><span id="saveStatus">进度自动保存在当前浏览器</span><button id="aboutBtn" class="quiet">关于这个世界</button><span>自由生存 · v0.3</span></footer>
+  <dialog id="creation" aria-labelledby="creationTitle" tabindex="-1">
+    <div class="creation-grid">
+      <section class="creation-art"><div class="edition"><span class="tiny-square"></span> 一间宿舍，一场漫长的清晨</div><h1 id="creationTitle">余烬<span>宿舍</span></h1><p class="tagline">外面的世界失去了秩序。<br>今天，怎样度过。</p><div class="splash-scene"><canvas id="splash" width="640" height="400" aria-label="原创像素风大学宿舍"></canvas></div><div class="edition-bottom"><span>404 / 四号楼</span><span>生存 · 据点 · 选择</span></div></section>
+      <form id="creatorForm" class="creator-form">
+        <div class="form-heading"><span class="eyebrow">序章 · 你的第一天</span><h2>灾难发生时，你是……</h2><p>不是英雄，只是一个想活下去的学生。</p></div>
+        <label class="name-label" for="nameInput">你的名字<input id="nameInput" name="name" maxlength="12" value="林晚" autocomplete="off" required></label>
+        <fieldset><legend>你在校园里的样子 <span>外形与特长</span></legend><div class="choice-grid two character-choices" id="characterChoices"><button type="button" data-character="engineer" class="option character-option" aria-pressed="true"><canvas width="64" height="84" data-character-art="engineer" aria-hidden="true"></canvas><strong>工科生</strong></button><button type="button" data-character="athlete" class="option character-option" aria-pressed="false"><canvas width="64" height="84" data-character-art="athlete" aria-hidden="true"></canvas><strong>校队生</strong></button><button type="button" data-character="medic" class="option character-option" aria-pressed="false"><canvas width="64" height="84" data-character-art="medic" aria-hidden="true"></canvas><strong>护理生</strong></button><button type="button" data-character="scout" class="option character-option" aria-pressed="false"><canvas width="64" height="84" data-character-art="scout" aria-hidden="true"></canvas><strong>摄影社学生</strong></button></div><p id="characterDescription" class="choice-description"></p></fieldset><fieldset><legend>神态 <span>别人会如何记住你</span></legend><div class="choice-grid two" id="lookChoices"><button type="button" data-look="student" class="option selected" aria-pressed="true"><strong>学生气</strong><span>更容易被自救会接受</span></button><button type="button" data-look="fierce" class="option" aria-pressed="false"><strong>看起来凶</strong><span>能吓退散兵，入伙更难</span></button></div></fieldset>
+        <fieldset><legend>性格 <span id="traitCount">选 2 项 · 已选 2 / 2</span></legend><div class="choice-grid two" id="traitChoices"><button type="button" data-trait="calm" class="option selected" aria-pressed="true"><strong>冷静</strong><span>进门前，多看一眼风险</span></button><button type="button" data-trait="impulsive" class="option" aria-pressed="false"><strong>冲动</strong><span>抢先搜刮，也更易受伤</span></button><button type="button" data-trait="selfish" class="option" aria-pressed="false"><strong>利己</strong><span>藏起额外物资，留下嫌隙</span></button><button type="button" data-trait="helpful" class="option selected" aria-pressed="true"><strong>互助</strong><span>分享换来情报与协助</span></button></div></fieldset>
+        <fieldset><legend>手边的工具 <span>进游戏后，到工具桌拿取</span></legend><div class="choice-grid two" id="weaponChoices"><button type="button" data-weapon="pipe" class="option" aria-pressed="true"><strong>床架钢管</strong><span>钝击 / 撬门 · 射程 1 步</span></button><button type="button" data-weapon="knife" class="option" aria-pressed="false"><strong>缠柄利器</strong><span>切割 / 安静 · 射程 1 步</span></button><button type="button" data-weapon="bat" class="option" aria-pressed="false"><strong>训练球棒</strong><span>钝击 / 击倒 · 射程 1 步</span></button><button type="button" data-weapon="spear" class="option" aria-pressed="false"><strong>拖把短矛</strong><span>长柄 / 控距 · 射程 2 步</span></button></div><p id="weaponDescription" class="choice-description"></p></fieldset>
+        <p id="creationMessage" class="creation-message" aria-live="polite">冷静观察，互相照应。也许能撑过今晚。</p>
+        <button type="submit" id="startBtn" class="primary start">睁开眼睛</button><button type="button" id="continueBtn" class="continue quiet" hidden>继续上次的生存</button><p class="form-footnote">自由选择行动 · 随时离开，自动存档</p>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="modal" aria-labelledby="modalTitle"><div class="modal-top"><span id="modalEyebrow" class="eyebrow">余烬宿舍</span><button id="closeModal" class="quiet" aria-label="关闭弹窗">关闭</button></div><div id="modalContent"></div><div id="modalActions" class="modal-actions"></div></dialog>
+  <div id="toast" role="status"></div>
+  <noscript>这个游戏需要启用 JavaScript。请用现代浏览器打开 index.html。</noscript>
+</body>
+</html>
