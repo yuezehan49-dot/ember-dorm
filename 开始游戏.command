@@ -1,2 +1,6 @@
 #!/bin/zsh
-open "${0:A:h}/余烬宿舍.html"
+cd "${0:A:h}"
+if [[ ! -d "余烬宿舍.app" ]]; then
+  zsh mac/build.zsh || exit 1
+fi
+open "余烬宿舍.app"

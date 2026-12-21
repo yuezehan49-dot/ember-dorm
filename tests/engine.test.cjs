@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const E = require('../engine.js');
-function act(s, id, payload) { const r = E.apply(s, id, payload); assert.equal(r.ok, true, `${id}: ${r.reason}`); return r.state; }
+function act(s, id, payload) { const r = require('./search-steps.cjs')(s, id, payload); assert.equal(r.ok, true, `${id}: ${r.reason}`); return r.state; }
 function prepare(options = {}) {
   let s = E.create(options);
   for (const id of ['inventory', 'equip', 'fortify', 'observe', 'talk', 'sleep', 'sleep']) s = act(s, id);
@@ -24,6 +24,7 @@ for (const look of ['student', 'fierce']) for (const weapon of ['pipe', 'knife']
         assert.equal(s.returns, 1); assert.ok(s.durability < 100);
         s = act(s, 'repair'); s = act(s, 'rest');
         s = excursion(s); assert.equal(s.cycle, true); assert.equal(s.returns, 2);
+        if(route==='security')s=act(s,'unpack','scrap');
         s = act(s, 'chooseRoute', route);
         s = act(s, { solo: 'soloStep', students: 'studentStep', security: 'securityStep' }[route]);
         assert.equal(s.dead, false); assert.equal(s.completed, true); assert.equal(s.milestone, true);
@@ -32,13 +33,14 @@ for (const look of ['student', 'fierce']) for (const weapon of ['pipe', 'knife']
     }
   }
 }
-test('unarmed and stairwell choices have real fatal consequences', () => {
-  const unarmed = act(E.create(), 'depart'); assert.equal(unarmed.dead, true);
-  const stairs = act(act(prepare(), 'depart'), 'stairs'); assert.equal(stairs.dead, true);
-  assert.equal(E.apply(stairs, 'return').ok, false);
+test('空手出门与下楼不扣血，能原路返回', () => {
+  const out = act(E.create(), 'depart');
+  assert.equal(out.zone,'hall'); assert.equal(out.hp,100);
+  const stairs = act(out,'stairs'); assert.equal(stairs.zone,'stairs'); assert.equal(stairs.hp,100);
+  assert.equal(act(act(stairs,'go_hall'),'return').zone,'dorm');
 });
-test('premature departure causes severe injury; weak doors punish waiting', () => {
-  let s = act(E.create(), 'equip'); s = act(s, 'depart'); assert.ok(s.hp <= 45);
+test('第一天出门不扣血，夜间门防仍然重要', () => {
+  let s = act(E.create(), 'equip'); s = act(s, 'depart'); assert.equal(s.hp,100);
   s = E.create(); s = act(s, 'sleep'); s = act(s, 'sleep'); assert.ok(s.hp <= 35);
 });
 test('listening to the radio unlocks contacts without a mandatory excursion', () => {
@@ -85,7 +87,7 @@ test('tool noise changes the return injury and weapons cannot use the wrong entr
 });
 test('broken tools require materials and can be repaired at the dorm', () => {
   let s = prepare(); s.durability = 0;
-  const fail = act(s, 'depart'); assert.equal(fail.location, 'dorm'); assert.ok(fail.hp < s.hp);
+  const out = act(s, 'depart'); assert.equal(out.location, 'corridor'); assert.equal(out.hp, s.hp); assert.equal(E.apply(out,'pry').ok,false);
   s = act(s, 'repair'); assert.equal(s.durability, 100);
   s.durability = 0; s.scrap = 0; assert.equal(E.apply(s, 'repair').ok, false);
 });
@@ -129,12 +131,12 @@ test('chair, book, window and chat work without objectives or equipment', () => 
   s = act(s, 'chat'); assert.equal(s.posture, 'standing'); assert.equal(s.hour, 10);
   assert.equal(s.counted, false); assert.equal(s.equipped, false); assert.equal(s.info, 0);
 });
-test('waiting across midnight advances exactly one day and consumes supplies once', () => {
+test('waiting across midnight advances exactly one day without consuming supplies', () => {
   let s = act(act(E.create(), 'inventory'), 'fortify'); s.hour = 23.5;
   s = act(s, 'lieDown'); s = act(s, 'wait');
   assert.equal(s.day, 2); assert.equal(s.hour, 0); assert.equal(s.nights, 1);
-  assert.equal(s.food, 2); assert.equal(s.water, 3); assert.equal(s.door, 53);
-  s = act(s, 'wait'); assert.equal(s.hour, .5); assert.equal(s.food, 2);
+  assert.equal(s.food, 3); assert.equal(s.water, 4); assert.equal(s.door, 53);
+  s = act(s, 'wait'); assert.equal(s.hour, .5); assert.equal(s.food, 3);
   assert.ok(s.log.some(l => l.text.includes('午夜')));
 });
 test('sleep remains available after two nights and does not end the game', () => {
@@ -145,7 +147,7 @@ test('sleep remains available after two nights and does not end the game', () =>
 });
 test('night danger during wait and sleep cannot be healed back from zero health', () => {
   for(const id of ['wait', 'sleep', 'readBook', 'watchRain']) {
-    let s = E.create(); s.hour = 23.5; s.food = 0; s.water = 0; s.hp = 5;
+    let s = E.create(); s.hour = 23.5; s.satiety = 0; s.thirst = 100; s.hp = 5;
     s = act(s, id); assert.equal(s.dead, true, id); assert.equal(s.hp, 0, id);
   }
 });

@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const E = require('../engine.js');
-function act(s, id) { const r = E.apply(s, id); assert.equal(r.ok, true, `${id}: ${r.reason}`); return r.state; }
+function act(s, id) { const r = require('./search-steps.cjs')(s, id); assert.equal(r.ok, true, `${id}: ${r.reason}`); return r.state; }
 function prepared(options = {}) {
   let s = E.create(options);
   for (const id of ['inventory', 'equip', 'fortify', 'talk', 'sleep', 'sleep', 'depart']) s = act(s, id);
@@ -18,7 +18,12 @@ function defeat(s) {
 for (const character of Object.keys(E.CHARACTERS)) for (const weapon of Object.keys(E.WEAPONS)) {
   test(`${character}/${weapon} can defeat both enemy types, loot and return`, () => {
     let s = defeat(prepared({ character, weapon }));
-    assert.equal(s.kills, 1); assert.equal(s.bag.scrap, 1); assert.equal(s.threat, null);
+    assert.equal(s.kills, 1); assert.equal(s.bag.scrap, 0); assert.equal(s.threat, null);
+    for(const action of ['unseal','uncover','pick']){
+      const r=E.apply(s,action,{zone:'hall',box:'body1',part:0});
+      assert.ok(r.ok);s=r.state;
+    }
+    assert.equal(s.bag.scrap,1);
     s = act(s, weapon === 'pipe' ? 'pry' : weapon === 'knife' ? 'quiet' : 'forceEntry');
     assert.equal(s.bag.scrap, 3); s = act(s, 'negotiate'); s = act(s, 'return');
     s = act(s, 'repair'); s = act(s, 'rest');

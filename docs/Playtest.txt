@@ -1,0 +1,24 @@
+余烬宿舍  /  EMBER DORM
+中文与英文离线试玩  ·  Bilingual offline playtest
+
+先完整解压，双击 EmberDorm.html，用电脑浏览器打开。无需安装或联网。
+主菜单右上角可切换语言，游戏中按 Esc 进入设置也能切换。
+选择「开始新游戏」体验完整玩法。「章节试玩」是单独的剧情片段，不会保存。
+
+从 404 宿舍醒来后，可以先看看书桌边架里的磁带，或找林默聊聊。
+WASD 移动，靠近后点击物品或按 E 交互。B 背包，M 地图，G 金手指。
+战斗中用空格闪避，F 迎战。其余操作见「设置 → 游戏指南」。
+
+进度保存在当前浏览器的本机存储中。请沿用同一浏览器和同一个解压位置。
+避免使用无痕窗口或清除本地数据。若提示无法保存，请先检查浏览器的存储权限。
+
+Extract all files and open EmberDorm.html in a desktop browser. No install or internet needed.
+Select English in the top right, or press Esc during play and open Settings.
+Choose New Game for the full game. Chapter Demo is a separate story preview with no saves.
+
+Start in room 404. Check the tape on the desk shelf or talk to Lin Mo.
+Move with WASD. Get close and click an object or press E. B opens your bag, M the map and G your power.
+In combat, press Space to dodge and F to fight. See Settings → Guide for more.
+
+Progress is stored locally. Keep using the same browser and the same extracted file location.
+Avoid private windows and clearing browser data. If saving fails, check local storage permissions.
