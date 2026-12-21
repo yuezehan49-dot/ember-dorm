@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">余烬宿舍 · Ember Dorm</title>
+  <desc id="desc">像素风四号楼、雨夜与门口余烬。徽章自带底色，浅色和深色页面都能辨认。</desc>
+  <defs>
+    <linearGradient id="ember" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#b84328"/>
+      <stop offset=".5" stop-color="#ef815a"/>
+      <stop offset="1" stop-color="#ffd999"/>
+    </linearGradient>
+    <style>
+      .frame { fill: #c9a36a; }
+      .plate { fill: #f3ead7; }
+      .ink { fill: #2a2118; }
+      .muted { fill: #6d5a3d; }
+      .roof { fill: #8f3a22; }
+      .wall { fill: #c4512c; }
+      .shade { fill: #8f3a22; }
+      .window { fill: #2f3b4a; }
+      .glow { fill: #e8a317; }
+      .door { fill: #5a2a1c; }
+      .rain { fill: #4d7384; }
+      .ember { fill: url(#ember); }
+      @media (prefers-color-scheme: dark) {
+        .frame { fill: #d7c39a; }
+        .plate { fill: #121a20; }
+        .ink { fill: #f3e6c4; }
+        .muted { fill: #cbb892; }
+        .roof { fill: #c45a3a; }
+        .wall { fill: #ef815a; }
+        .shade { fill: #c45a3a; }
+        .window { fill: #273248; }
+        .glow { fill: #ffd999; }
+        .door { fill: #3a221c; }
+        .rain { fill: #8fb4c4; }
+      }
+    </style>
+  </defs>
+  <rect class="frame" x="10" y="10" width="300" height="300" rx="42"/>
+  <rect class="plate" x="24" y="24" width="272" height="272" rx="32"/>
+
+  <!-- rain -->
+  <g class="rain">
+    <rect x="62" y="52" width="5" height="16"/>
+    <rect x="86" y="42" width="5" height="20"/>
+    <rect x="112" y="58" width="5" height="12"/>
+    <rect x="208" y="46" width="5" height="18"/>
+    <rect x="236" y="56" width="5" height="14"/>
+    <rect x="258" y="44" width="5" height="16"/>
+    <rect x="74" y="78" width="5" height="10"/>
+    <rect x="246" y="80" width="5" height="10"/>
+  </g>
+
+  <!-- roof and chimney -->
+  <rect class="roof" x="78" y="92" width="164" height="14"/>
+  <rect class="shade" x="86" y="84" width="148" height="10"/>
+  <rect class="shade" x="206" y="64" width="16" height="28"/>
+  <rect class="roof" x="202" y="60" width="24" height="8"/>
+
+  <!-- building -->
+  <rect class="shade" x="92" y="106" width="144" height="118"/>
+  <rect class="wall" x="84" y="106" width="144" height="118"/>
+
+  <!-- windows 404 -->
+  <rect class="ink" x="102" y="122" width="32" height="32"/>
+  <rect class="ink" x="182" y="122" width="32" height="32"/>
+  <rect class="window" x="106" y="126" width="24" height="24"/>
+  <rect class="window" x="186" y="126" width="24" height="24"/>
+  <rect class="glow" x="112" y="132" width="12" height="12"/>
+  <rect class="glow" x="192" y="132" width="12" height="12"/>
+  <rect class="ink" x="118" y="126" width="3" height="24"/>
+  <rect class="ink" x="198" y="126" width="3" height="24"/>
+
+  <!-- door -->
+  <rect class="ink" x="140" y="164" width="36" height="60"/>
+  <rect class="door" x="146" y="170" width="24" height="54"/>
+  <rect class="glow" x="162" y="194" width="5" height="5"/>
+
+  <!-- ember at the threshold -->
+  <rect class="ember" x="148" y="226" width="16" height="8"/>
+  <rect class="ember" x="152" y="218" width="10" height="8"/>
+  <rect class="glow" x="155" y="212" width="5" height="6"/>
+  <rect class="ember" x="168" y="222" width="5" height="5"/>
+  <rect class="glow" x="142" y="220" width="4" height="4"/>
+
+  <text class="ink" x="160" y="262" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700" letter-spacing="4">404</text>
+  <text class="muted" x="160" y="284" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="2.4">EMBER DORM</text>
+</svg>
